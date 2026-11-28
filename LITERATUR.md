@@ -1547,6 +1547,24 @@ The PHP Group. "FastCGI Process Manager (FPM)" and "Configuration". *PHP Manual*
 }
 ```
 
+### Linux man page fork(2), separate memory spaces of processes
+
+The Linux man-pages project. "fork(2)." *Linux Manual Pages*. https://man7.org/linux/man-pages/man2/fork.2.html
+
+**Use.** Processes do not share memory, which is why every PHP-FPM worker keeps its own state and its own Redis subscription (fundamentals, 2.5 and 2.6, DECISIONS.md 5.4).
+
+**Checked on 2026-11-29 in the online text.** Section DESCRIPTION: "The child process and the parent process run in separate memory spaces." Memory writes of one process do not affect the other. That PHP-FPM creates its workers with fork is not stated on this page, so the thesis cites fork(2) only for the separate memory spaces of processes.
+
+```bibtex
+@online{linux-fork,
+  author  = {{The Linux man-pages project}},
+  title   = {fork(2): Linux Manual Page},
+  url     = {https://man7.org/linux/man-pages/man2/fork.2.html},
+  urldate = {2026-11-29},
+  langid  = {english}
+}
+```
+
 ### Symfony and Mercure
 
 Symfony SAS. "Pushing Data to Clients Using the Mercure Protocol." *Symfony Documentation*. https://symfony.com/doc/current/mercure.html. Mercure project. "Install the Mercure.rocks hub." https://mercure.rocks/docs/getting-started/installation
@@ -1607,9 +1625,11 @@ Chris Boden et al. *Ratchet Documentation*. http://socketo.me/docs/. ReactPHP pr
 
 ### Node.js, Express and ws
 
-Node.js Project. "The Node.js Event Loop." *Node.js Learn*. Express. "Production Best Practices: Performance and Reliability." ws. *ws: a Node.js WebSocket library* (README).
+Node.js Project. "The Node.js Event Loop." *Node.js Learn*. Node.js Project. "Don't Block the Event Loop (or the Worker Pool)." *Node.js Learn*. Node.js Project. "HTTP." *Node.js API documentation*. Express. "Production Best Practices: Performance and Reliability." ws. *ws: a Node.js WebSocket library* (README).
 
 **Use.** Event loop of Node.js (fundamentals). By default a single JavaScript thread is used (section "What is the Event Loop?", first sentence). That a Node.js process therefore uses only one CPU core for JavaScript is a conclusion of this thesis and is not stated on the page (DECISIONS.md 5.6). Production operation of Express with `NODE_ENV=production` (DECISIONS.md 5.5). WebSocket library of the Node.js variants.
+
+**Checked on 2026-11-29 in the online text.** "Don't Block the Event Loop (or the Worker Pool)" calls a thread blocked when it takes a long time to execute a callback and says that "while a thread is blocked working on behalf of one client, it cannot handle requests from any other clients". Use, the consequence of a long computation on the event loop (fundamentals, 2.5 and 2.7). The API page "HTTP" describes the `http` module, "containing both a client and server". Use, what the `http` module of the minimal Node.js variants provides (2.7).
 
 ```bibtex
 @online{nodejs-event-loop,
@@ -1633,6 +1653,22 @@ Node.js Project. "The Node.js Event Loop." *Node.js Learn*. Express. "Production
   title   = {ws: A {Node.js} {WebSocket} Library},
   url     = {https://github.com/websockets/ws},
   urldate = {2026-10-16},
+  langid  = {english}
+}
+
+@online{nodejs-dont-block,
+  author  = {{Node.js Project}},
+  title   = {Don't Block the Event Loop (or the Worker Pool)},
+  url     = {https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop},
+  urldate = {2026-11-29},
+  langid  = {english}
+}
+
+@online{nodejs-http,
+  author  = {{Node.js Project}},
+  title   = {{HTTP}: {Node.js} Documentation},
+  url     = {https://nodejs.org/api/http.html},
+  urldate = {2026-11-29},
   langid  = {english}
 }
 ```
