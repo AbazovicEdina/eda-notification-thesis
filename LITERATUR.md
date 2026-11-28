@@ -1445,6 +1445,8 @@ Laravel. *Laravel 13.x Documentation*, chapters "Queues", "Broadcasting", "Larav
 
 **Use.** Queue worker and `block_for` (DECISIONS.md 5.19, 5.20), broadcasting through Reverb (WebSocket variant), production configuration with config, route and event caches (DECISIONS.md 5.5), support periods of the Laravel versions as the reason for Laravel 13 (DECISIONS.md 5.23).
 
+**Checked on 2026-11-28 in the online text.** The chapter "Deployment" shows an Nginx server configuration that passes requests to PHP-FPM (`fastcgi_pass` to a `php-fpm` socket) and recommends caching configuration, events, routes and views in production. The chapter "Laravel Reverb" starts the WebSocket server as its own long-running process with `php artisan reverb:start`. Use, `laravel-deployment` for Nginx with PHP-FPM as the documented server setup of Laravel and for the caches, `laravel-reverb` for WebSockets as a separate process. Neither chapter says how Laravel is usually operated in practice.
+
 ```bibtex
 @online{laravel-queues,
   author  = {{Laravel}},
@@ -1516,6 +1518,8 @@ OpenJS Foundation. "Node.js Releases". https://nodejs.org/en/about/previous-rele
 The PHP Group. "FastCGI Process Manager (FPM)" and "Configuration". *PHP Manual*. Docker Official Images. "php" (image documentation).
 
 **Use.** Process model of PHP-FPM, pool configuration (`pm`, `pm.max_children`, `ping.path`), DECISIONS.md 5.5. Recommendation of the official image to use `php.ini-production` in production (DECISIONS.md 5.5).
+
+**Checked on 2026-11-28 in the online text.** The manual page "FastCGI Process Manager (FPM)" calls FPM "a primary PHP FastCGI implementation" with features useful for heavily loaded sites. It does not say how common PHP-FPM is in practice, so the thesis does not write that it is the usual or dominant way to run PHP.
 
 ```bibtex
 @online{php-fpm,
