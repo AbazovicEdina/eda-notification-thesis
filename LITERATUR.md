@@ -19,6 +19,7 @@ The author checks these points in the original before they appear in the text. E
 
 **Checked on 2026-11-30:**
 
+- [x] **Review of Chapters 2 to 5.** Fowler (2017), RFC 6202, RFC 6455 (Sections 4, 5 and 7.2.3), RFC 9110, MDN EventSource, Apache MPM event, the pattern pages of Hohpe & Woolf, the abstract of Lauer & Needham and the PHP manual on FPM ("a primary PHP FastCGI implementation"). The checked passages are recorded in the entries.
 - [x] **Tilkov & Vinoski (2010), Lazzari & Farias (2023), Laigner et al. (2026), Woodside (2021).** Previously recorded only through the abstract, now checked in the full text, see the entries. The author order of Lazzari & Farias was corrected.
 
 **Checked on 2026-11-16:**
@@ -74,6 +75,8 @@ Hugh C. Lauer, Roger M. Needham. "On the Duality of Operating System Structures.
 **Content (per summaries).** Operating systems can be divided into message-oriented systems (few processes, explicit message exchange) and procedure-oriented systems. The two models are duals of each other, and neither is fundamentally superior.
 
 **Relevance.** Theoretical starting point of the "threads versus events" debate, in which the comparison of PHP-FPM and Node.js is placed.
+
+**Checked by the author on 2026-11-30** in the abstract on the ACM Digital Library. Operating system designs fall roughly into a message-oriented and a procedure-oriented category, the two are duals of each other, and neither model is inherently preferable. The full text was not read, so the thesis cites only these statements (Section 2.5).
 
 ```bibtex
 @article{lauer1979duality,
@@ -401,6 +404,8 @@ Gokul Sidarth Thirunavukkarasu, Benjamin Champion, Ben Horan, Mehdi Seyedmahmoud
 
 **Relevance and distinction.** Language, communication model and software stack change together (p. 58), so it shows no isolated effect of the language. SSE, WebSocket, repetitions, statistics and resources are not documented. Fig. 9 and Fig. 10 contain the same image, so no response times are taken from this paper (p. 59).
 
+**Not cited since 2026-11-30.** Section 3.3 was shortened to the nearest prior work, so this preliminary test no longer appears in the thesis.
+
 ```bibtex
 @inproceedings{thirunavukkarasu2018iot,
   author    = {Thirunavukkarasu, Gokul Sidarth and Champion, Benjamin and Horan, Ben and Seyedmahmoudian, Mehdi and Stojcevski, Alex},
@@ -484,6 +489,8 @@ Gregor Hohpe, Bobby Woolf. *Enterprise Integration Patterns: Designing, Building
 
 **Relevance.** Terms and foundations for Redis Pub/Sub and the queues in the fundamentals chapter.
 
+**Checked by the author on 2026-11-30** on the pattern pages of the authors (enterpriseintegrationpatterns.com, Point-to-Point Channel and Publish-Subscribe Channel). A Point-to-Point Channel ensures that only one receiver consumes a message, and a Publish-Subscribe Channel delivers a copy of each event to every receiver. The book itself was not read, so the thesis uses only these two definitions (Section 2.4).
+
 ```bibtex
 @book{hohpe2003eip,
   author    = {Hohpe, Gregor and Woolf, Bobby},
@@ -528,6 +535,8 @@ Martin Fowler. "What do you mean by 'Event-Driven'?" Blog post, 2017. https://ma
 **Content.** Distinguishes four patterns that are grouped under "event-driven". Event Notification, Event-Carried State Transfer, Event Sourcing and CQRS.
 
 **Use.** Clarification of terms in the fundamentals chapter. The system under study corresponds to the pattern Event Notification with the payload in the event (every scan is distributed to all clients). Note. Not a peer-reviewed contribution. Suitable for terms, not as evidence for empirical statements.
+
+**Checked by the author on 2026-11-30** in the online text. In Event Notification, a system notifies other systems of a change and the source does not care much about the response, and an event need not carry much data. Event-Carried State Transfer is described for recipients that keep their own copy of the data, so that they never need to contact the source. The thesis classifies the system as Event Notification with the data of the scan in the event and justifies this through the notification without a response, not through the payload (Sections 2.4 and 4.1).
 
 ```bibtex
 @online{fowler2017eventdriven,
@@ -993,6 +1002,8 @@ Bernard Widrow, István Kollár. *Quantization Noise: Roundoff Error in Digital 
 
 **Checked by the author on 2026-11-15** in Chapter 5, Section 5.6, pp. 107–108. If the conditions of the quantizing theorems hold, the quantization noise can be described as uniform between −q/2 and +q/2 with mean zero. The condition concerns how the input values are spread relative to the quantization grid, it does not hold automatically for every rounded timestamp. For this thesis it is plausible, because send and receive times are not tied to the millisecond grid, but it is not shown, since times below one millisecond were not recorded. Dependencies between rounding errors also matter. Word the statement conditionally in DECISIONS.md 5.8 and in the text.
 
+**Note of 2026-11-30.** The thesis cites the book only for rounding. That truncation shifts the error by half a step and that this shift cancels in the difference of two equally truncated timestamps is a conclusion of the thesis (Section 5.7).
+
 ```bibtex
 @book{widrow2008quantization,
   author    = {Widrow, Bernard and Koll{\'a}r, Istv{\'a}n},
@@ -1190,6 +1201,8 @@ I. Fette, A. Melnikov. "The WebSocket Protocol." RFC 6455, IETF, December 2011. 
 
 **Use.** Formal definition of WebSocket. Distinction from the Pusher Channels protocol, which Laravel Reverb uses on top (`prototypes/php-laravel/README.md`).
 
+**Checked by the author on 2026-11-30** in the RFC. Section 4 covers the opening handshake, Section 5 the framing. Section 7.2.3 leaves reconnecting after an abnormal closure to the client and says that clients should use some form of backoff.
+
 ```bibtex
 @techreport{fette2011websocket,
   author      = {Fette, I. and Melnikov, A.},
@@ -1245,6 +1258,8 @@ S. Loreto, P. Saint-Andre, S. Salsano, G. Wilkins. "Known Issues and Best Practi
 
 **Use.** Definition and limits of long polling and HTTP streaming in the fundamentals chapter (push techniques before SSE and WebSocket).
 
+**Checked by the author on 2026-11-30** in the RFC. Section 2.1 defines both short polling and long polling. Section 3.2 states that intermediaries are not required to forward a partial response at once and may buffer it, and that the stream has to be divided into messages at the application level because proxies may re-chunk it. Cited with these sections in Section 2.1 of the thesis.
+
 ```bibtex
 @techreport{loreto2011longpolling,
   author      = {Loreto, S. and Saint-Andre, P. and Salsano, S. and Wilkins, G.},
@@ -1262,6 +1277,8 @@ S. Loreto, P. Saint-Andre, S. Salsano, G. Wilkins. "Known Issues and Best Practi
 R. Fielding, M. Nottingham, J. Reschke (eds.). "HTTP Semantics." RFC 9110, IETF, June 2022. DOI 10.17487/RFC9110. The same editors. "HTTP/1.1." RFC 9112, IETF, June 2022. DOI 10.17487/RFC9112.
 
 **Use.** HTTP fundamentals on which SSE builds. Persistent connections and the recommendation to clients to limit the number of concurrent connections to a server (RFC 9112, Section 9.4).
+
+**Checked by the author on 2026-11-30** in RFC 9110. The abstract says that the document defines the aspects of the protocol that are shared by all versions. Section 3.7 calls a gateway also a reverse proxy.
 
 ```bibtex
 @techreport{fielding2022semantics,
@@ -1308,6 +1325,8 @@ M. Thomson, C. Benfield (eds.). "HTTP/2." RFC 9113, IETF, June 2022. DOI 10.1748
 Mozilla. "EventSource." *MDN Web Docs*. https://developer.mozilla.org/en-US/docs/Web/API/EventSource
 
 **Use.** Evidence for the limit of six concurrent SSE connections per browser and domain without HTTP/2 (fundamentals chapter, DECISIONS.md 5.2). The limit is a property of browsers, not of the SSE specification. Under HTTP/2, according to MDN, server and client negotiate the number of concurrent streams (default 100).
+
+**Checked by the author on 2026-11-30** in the online text. The limit of six connections applies per browser and domain across all tabs, and the issue is marked "Won't fix" in Chrome and Firefox. MDN itself names Stack Overflow as the origin of this statement.
 
 ```bibtex
 @online{mdn-eventsource,
@@ -1360,6 +1379,8 @@ nginx.org. "Module ngx_http_proxy_module", "Module ngx_http_fastcgi_module" and 
 The Apache Software Foundation. "Multi-Processing Modules (MPMs)" and "Apache MPM event". *Apache HTTP Server Version 2.4 Documentation*.
 
 **Use.** Process and thread models of Apache (prefork, worker, event) in the fundamentals chapter and as the reason for choosing Nginx (DECISIONS.md 5.1, 5.11).
+
+**Checked by the author on 2026-11-30** in the documentation of the event MPM. Each child process creates a fixed number of server threads (`ThreadsPerChild`), and a dedicated listener thread per process handles the listening sockets and all sockets in the keep-alive state. Since the cut of 2026-11-30, Section 2.3 no longer describes Apache in detail, so the entry is kept for the defense.
 
 ```bibtex
 @online{apache-mpm,
