@@ -244,13 +244,13 @@ Search volume according to `Schreibplan-Forschungsstand-und-Forschungsluecke-202
 
 | Status | Sources | Source of this status |
 |---|---|---|
-| Full text checked | Słodziak & Nowak 2016, Appelqvist & Örnmyr 2017, Van de Vyvere et al. 2020 (manuscript version), Mufid et al. 2024, Thirunavukkarasu et al. 2018, Tsindeliani et al. 2022, Gracia Orejuela et al. 2024 | `Schreibleitfaden.md` Section 2, Chapter 3 (outside this repository) |
+| Full text checked | Słodziak & Nowak 2016, Appelqvist & Örnmyr 2017, Van de Vyvere et al. 2020 (manuscript version), Mufid et al. 2024, Thirunavukkarasu et al. 2018, Tsindeliani et al. 2022, Gracia Orejuela et al. 2024. Since 2026-11-30 also Tilkov & Vinoski 2010, Lazzari & Farias 2023, Laigner et al. 2026 and Woodside 2021, which are not part of this search | `Schreibleitfaden.md` Section 2, Chapter 3 (outside this repository), `LITERATUR.md` |
 | Full text partly checked, pages known | Chaniotis et al. 2015, Lei et al. 2014, Murley et al. 2021, Bigestans 2014, Fladvad & Khans 2021, Estep 2013 | same |
 | Grey literature | Van Berkel & Ali 2021, article and 16 result files checked, not peer reviewed | same, `LITERATUR.md` |
 | Theses | Appelqvist & Örnmyr, Bigestans, Fladvad & Khans (bachelor), Estep (master) | `LITERATUR.md` |
 | Original not accessible | Raab 2017 | `LITERATUR.md` |
 | Title, abstract or metadata only | sources on queues and brokers from the search | `LITERATUR.md`, `Schreibleitfaden.md` Section 2 (outside this repository) |
-| Not part of this search | Lauer & Needham, Welsh et al., von Behren et al., Pariag et al., Tilkov & Vinoski, Farias & Lazzari, Laigner et al., Woodside | `Schreibleitfaden.md` Section 2 (outside this repository) |
+| Not part of this search | Lauer & Needham, Welsh et al., von Behren et al., Pariag et al. | `Schreibleitfaden.md` Section 2 (outside this repository) |
 
 Open source checks are listed under "To check by hand" in `LITERATUR.md`.
 

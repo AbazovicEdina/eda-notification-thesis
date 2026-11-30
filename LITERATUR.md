@@ -4,7 +4,7 @@ Sources for the related work and for the decisions in `DECISIONS.md`, ordered by
 
 **Adding sources.** A source is added only after its existence and metadata (authors, title, year, venue, volume, pages, DOI) are confirmed through Crossref, arXiv, Open Library, rfc-editor.org or the publisher's page. The entry names the claim the source supports in the thesis. Whether the source actually contains that claim is checked in the original before citing it. Unconfirmed details are not adopted. New sources go into this file and into `references.bib`.
 
-## To check by hand (as of 2026-11-16)
+## To check by hand (as of 2026-11-30)
 
 The author checks these points in the original before they appear in the text. Each source concerned carries the note **CHECK BY HAND**, or a **Note for writing** where only the wording in the text remains open.
 
@@ -16,6 +16,10 @@ The author checks these points in the original before they appear in the text. E
 - [ ] **Dean & Barroso (2013).** The transfer to server push on a single Raspberry Pi is a conclusion of this thesis.
 - [ ] **Felter et al. (2015).** That the overhead affects both languages alike is a conclusion of this thesis. Cite only the two statements of the abstract.
 - [ ] **Hodges & Lehmann (1963) and NIST.** Neither source supports the term "pseudo-median" or the statement that median and pseudo-median can differ in sign. Write only that without symmetry a significant result is no direct statement about the median. Cite NIST as the source of its summary, not Conover. The order within a pair alternates in the second run and is not randomised, so p. 607 of Hodges & Lehmann does not apply directly. The possible serial dependence of the paired runs remains a limitation of this thesis.
+
+**Checked on 2026-11-30:**
+
+- [x] **Tilkov & Vinoski (2010), Lazzari & Farias (2023), Laigner et al. (2026), Woodside (2021).** Previously recorded only through the abstract, now checked in the full text, see the entries. The author order of Lazzari & Farias was corrected.
 
 **Checked on 2026-11-16:**
 
@@ -56,8 +60,8 @@ The related work falls into five lines:
 1. **Concurrency models of servers.** One process or thread per connection versus event-driven processing (Lauer & Needham 1979, Welsh et al. 2001, von Behren et al. 2003, Pariag et al. 2007). These works provide the theoretical basis for comparing PHP-FPM (one worker per connection) and Node.js (event loop). They study web servers with short requests, not long-lived push connections.
 2. **PHP versus Node.js.** Several of the screened comparisons measure short-lived HTTP requests (Lei, Ma & Tan 2014, Mufid et al. 2024), including PHP-FPM stacks on one test server with up to 30,000 concurrent connections (Chaniotis et al. 2015). Node.js is described as an event-driven platform for I/O-heavy applications (Tilkov & Vinoski 2010). Comparisons in real-time settings also exist. A non-peer-reviewed developer report with public result files measures event-loop PHP libraries and Node.js for SSE and WebSocket with up to 100 browser clients (Van Berkel & Ali 2021). A preliminary test in an IoT system compares a publish-subscribe model in Node.js with a request-response model in PHP, and language, communication model and software stack change together (Thirunavukkarasu et al. 2018).
 3. **PHP real-time servers.** Workerman, Ratchet and Swoole prototypes have been load-tested against each other on one virtual core and 2 GB of memory, without a Node.js variant and without SSE (Tsindeliani et al. 2022).
-4. **Event-driven architecture.** Terms and patterns (Fowler 2017, Hohpe & Woolf 2003), effects on modularity (Farias & Lazzari 2023), challenges in monitoring and debugging (Laigner et al. 2026), performance models (Woodside 2021). These works consider communication between services, not delivery to many permanently connected clients. Cabane & Farias (2024) was read on 2026-11-15 and not adopted, see the entry under "Checked and not adopted".
-5. **Real time on the web.** In a crawl of May 2020, WebSocket was observed on 6.3% of the websites and SSE on 0.05%, and polling remained more common according to the authors (Murley et al. 2021). SSE and WebSocket have been compared directly in peer-reviewed work and in theses. On Java servlet containers, Słodziak & Nowak (2016) report similar server-to-client transmission times. On Node.js, Appelqvist & Örnmyr (2017) find very similar results with 100 clients, and Bigestans (2014) and Fladvad & Khans (2021) compare WebSocket with SSE combined with client-to-server HTTP requests. SSE has been measured against polling with up to 25,000 clients on Node.js (Van de Vyvere et al. 2020), WebSocket against polling at 4 Hz (Pimentel & Nickerson 2012).
+4. **Event-driven architecture.** Terms and patterns (Fowler 2017, Hohpe & Woolf 2003), effects on modularity (Lazzari & Farias 2023), challenges in monitoring and debugging (Laigner et al. 2026), performance models (Woodside 2021). These works consider communication between services, not delivery to many permanently connected clients. Cabane & Farias (2024) was read on 2026-11-15 and not adopted, see the entry under "Checked and not adopted".
+5. **Real time on the web.** In a crawl of May 2020, WebSocket was observed on 6.3% of the websites and SSE on 0.05%, and polling remained more common according to the authors (Murley et al. 2021). SSE and WebSocket have been compared directly in peer-reviewed work and in theses. On Java servlet containers, Słodziak & Nowak (2016) report similar server-to-client transmission times. On Node.js, Appelqvist & Örnmyr (2017) find very similar results with 100 clients, and Bigestans (2014) and Fladvad & Khans (2021) compare WebSocket with SSE combined with client-to-server HTTP requests. SSE has been measured against polling with up to 25,000 clients on Node.js (Van de Vyvere et al. 2020).
 
 **Gap (draft, searches of 2026-11-08).** In documented searches of IEEE Xplore, the ACM Digital Library and Google Scholar, complemented by forward and backward citation tracking of seven key works and based on the titles, abstracts and bibliographic data of the screened records and on the full texts of selected candidates rather than on all hits or full texts, no study was identified that measures PHP-FPM with one worker per open SSE connection, event-loop PHP WebSocket servers and Node.js for server push over long-lived connections under the same explicit CPU and memory limits per variant, including framework and queue variants and using planned pairwise contrasts, paired runs and an analysis plan fixed before data collection. This does not show that no such study exists. Because the transport is tied to the execution model in PHP and the queue was studied only in framework-based SSE variants, these contrasts are not independent effects of language, framework, transport and queue.
 
@@ -155,6 +159,8 @@ Stefan Tilkov, Steve Vinoski. "Node.js: Using JavaScript to Build High-Performan
 **Content (per abstract).** Node.js as a platform for concurrent network programs with asynchronous I/O and an event-driven model instead of multithreading.
 
 **Relevance.** Places Node.js as a representative of the event-driven model.
+
+**Checked on 2026-11-30 in the full text.** Copy on the website of Steve Vinoski (https://steve.vinoski.net/pdf/IC-Node.js.pdf). The article is a column of the series "The Functional Web" and no research paper with measurements. A Node process does not rely on multithreading but on asynchronous I/O and runs single-threaded while serving many clients concurrently (pp. 80–82). Asynchronous interaction is the rule for all I/O (p. 81). A process never executes its business logic in parallel, several cores are used through several processes (p. 82). The column does not state that long computations block the event loop, that statement rests on `nodejs-dont-block`. Without measurements the column carries the description of the execution model and no performance claim.
 
 ```bibtex
 @article{tilkov2010nodejs,
@@ -492,7 +498,7 @@ Gregor Hohpe, Bobby Woolf. *Enterprise Integration Patterns: Designing, Building
 
 ## Event-driven architecture (sources from the proposal)
 
-The proposal names ten sources. Three of them already appear elsewhere (Hohpe & Woolf 2003, Laravel Queues, WHATWG Server-Sent Events). The others were checked individually on 2026-10-17, the record through Crossref, arXiv or the publisher's page, the content through the abstract. Only sources that support a concrete statement of the thesis are adopted. Two details of the proposal are corrected here (Laigner et al., Farias & Lazzari), and one source is not adopted (Tzialla et al., see below).
+The proposal names ten sources. Three of them already appear elsewhere (Hohpe & Woolf 2003, Laravel Queues, WHATWG Server-Sent Events). The others were checked individually on 2026-10-17, the record through Crossref, arXiv or the publisher's page, the content through the abstract. Only sources that support a concrete statement of the thesis are adopted. Two details of the proposal are corrected here (Laigner et al., Lazzari & Farias), and one source is not adopted (Tzialla et al., see below).
 
 ### Fielding (2000), REST and event-based integration
 
@@ -546,6 +552,8 @@ Rodrigo Laigner, Ana Carolina Almeida, Wesley K. G. Assunção, Yongluan Zhou. "
 
 **Use.** Motivation (events decouple, but bring difficulties in debugging and monitoring) and placement of RQ3 and of the debugging and monitoring comparison (DECISIONS.md 5.13, 5.22).
 
+**Checked on 2026-11-30 in the full text** of the open access TOSEM version in the ACM Digital Library, cross-checked with arXiv v1 of 1 August 2024. The HTML version has no page numbers, so the thesis cites sections. Repository mining of more than 8,000 Stack Overflow questions, 628 of them coded by hand (abstract, Section 3). There are no interviews and no performance measurements. One of five categories of challenges is Observability (Section 5.4). Developers find it hard to monitor the asynchronous event flow across microservices and to find the cause of disruptions in it (Section 5.4.1, Finding 7). The published abstract names auditing and debugging event flows among the problems. Messaging technology means the exchange of events between microservices through publish and subscribe (start of Section 5). SSE does not occur, WebSocket only as a tag and in one quotation on security.
+
 ```bibtex
 @article{laigner2026event,
   author       = {Laigner, Rodrigo and Almeida, Ana Carolina and Assunção, Wesley K. G. and Zhou, Yongluan},
@@ -560,19 +568,23 @@ Rodrigo Laigner, Ana Carolina Almeida, Wesley K. G. Assunção, Yongluan Zhou. "
 }
 ```
 
-### Farias & Lazzari (2023), event-driven architecture and modularity
+### Lazzari & Farias (2023), event-driven architecture and modularity
 
-Kleinner Farias, Luan Lazzari. "Event-driven Architecture and REST Architectural Style: An Exploratory Study on Modularity." *Journal of Applied Research and Technology*, 21(3), 338–351, 2023. DOI 10.22201/icat.24486736e.2023.21.3.1764. Preprint L. Lazzari, K. Farias, arXiv:2110.14699 (2021).
+Luan Lazzari, Kleinner Farias. "Event-driven Architecture and REST Architectural Style: An Exploratory Study on Modularity." *Journal of Applied Research and Technology*, 21(3), 338–351, 2023. DOI 10.22201/icat.24486736e.2023.21.3.1764. Preprint L. Lazzari, K. Farias, arXiv:2110.14699 (2021).
 
-**Correction to the proposal.** The proposal cites the arXiv preprint. The peer-reviewed version appeared in a journal in 2023, with a changed title and with Farias as first author. Following the rules of the template, the published version is cited.
+**Correction to the proposal.** The proposal cites the arXiv preprint. The peer-reviewed version appeared in a journal in 2023 with a changed title. Following the rules of the template, the published version is cited.
+
+**Author order corrected on 2026-11-30.** Until then this entry named Farias as first author, following the journal website. The article itself names Lazzari first on the title page and in the running head (p. 338). The journal website and its citation suggestion list Farias first. The thesis follows the byline of the article, the key changed from `farias2023modularity` to `lazzari2023modularity`.
 
 **Content (per abstract).** Exploratory study that compares an event-driven and a REST-based implementation of the same application in terms of separation of concerns, coupling, cohesion, complexity and size.
 
-**Use.** Placement of RQ3 (complexity and maintainability) and of the code metrics (DECISIONS.md 5.22). Related work that also captures maintainability through code metrics.
+**Checked on 2026-11-30 in the full text** (open access PDF of the journal). One order management application from a Confluent example, event-driven in Java with Kafka, and a second implementation with REST in Spring Boot MVC with Postgres, both by one of the authors (pp. 344–346). Five evolution scenarios and ten code metrics, most of them collected with SDMetrics, the separation of concerns counted by hand (pp. 342–344). Only mean, median and standard deviation are reported, there is no statistical test, and the authors name more data for a rigorous statistical analysis as future work (pp. 344, 350). Only one application was studied (p. 350). The event-driven version has a better separation of concerns and higher coupling, complexity and size (pp. 346–349). On cohesion the paper is inconsistent. The abstract counts cohesion among the measures where the event-driven version is outperformed, Section 5.2 reports a higher relational cohesion for it (pp. 338, 348–349). The thesis therefore makes no statement on cohesion. No runtime performance is measured, modularity is the only point of comparison (p. 340). The services communicate through Kafka, delivery to connected clients is not studied.
+
+**Use.** Placement of RQ3 (complexity and maintainability) and of the code metrics (DECISIONS.md 5.22). Related work that also captures modularity through code metrics (corrected on 2026-11-30, the paper does not measure maintainability itself).
 
 ```bibtex
-@article{farias2023modularity,
-  author       = {Farias, Kleinner and Lazzari, Luan},
+@article{lazzari2023modularity,
+  author       = {Lazzari, Luan and Farias, Kleinner},
   title        = {Event-driven Architecture and {REST} Architectural Style: An Exploratory Study on Modularity},
   journaltitle = {Journal of Applied Research and Technology},
   volume       = {21},
@@ -590,7 +602,9 @@ Murray Woodside. "Performance Models of Event-Driven Architectures." In *Compani
 
 **Content (per abstract).** Event-driven architectures improve scalability through stateless servers and asynchronous interaction. The contribution shows how event-driven and blocking, synchronous components can be represented together in a layered queueing model.
 
-**Use.** Fundamentals (scalability through asynchronous interaction) and related work (model-based versus measurement-based performance evaluation). Fits the PHP side of the thesis, where a synchronous execution model (PHP-FPM) delivers events. Note. Short contribution in the companion volume, not a main conference paper.
+**Use.** Fundamentals (scalability through asynchronous interaction) and related work (model-based versus measurement-based performance evaluation). Fits the PHP side of the thesis, where a synchronous execution model (PHP-FPM) delivers events. Note. Workshop paper of WOSP-C 2021 in the companion volume, not a main conference paper.
+
+**Checked on 2026-11-30 in the full text** (copy on research.spec.org, the ACM version is free to read). The statement that event-driven architecture improves scalability through stateless servers and asynchronous interactions is a premise of the paper with references to other sources, not a result (p. 145). The contribution is a method to represent event-driven and blocking components together in a layered queueing model (pp. 145–147). The comparison of architectures uses assumed CPU demands and shows that a single blocking component with a limited thread pool limits the throughput in the model (p. 148). There are no measurements of a running system. That this fits PHP-FPM is a conclusion of this thesis.
 
 ```bibtex
 @inproceedings{woodside2021eda,
@@ -2032,8 +2046,8 @@ Low visibility or little relevance. They do show that related measurements exist
 | 5.26 | Versions by release date | Node.js Releases, PHP Supported Versions, Laravel Release Notes |
 | 5.23 | No Symfony variant | Symfony EventDispatcher and Mercure, Mercure hub |
 | Fundamentals | Request-response model, event-based integration | Fielding (2000), Fowler (2017), Hohpe & Woolf (2003) |
-| Related work | Event-driven architecture (modularity, challenges, performance models) | Farias & Lazzari (2023), Laigner et al. (2026), Woodside (2021) |
-| 5.13, 5.22 | Debugging and monitoring, maintainability | Laigner et al. (2026), Farias & Lazzari (2023) |
+| Related work | Event-driven architecture (modularity, challenges, performance models) | Lazzari & Farias (2023), Laigner et al. (2026), Woodside (2021) |
+| 5.13, 5.22 | Debugging and monitoring, maintainability | Laigner et al. (2026), Lazzari & Farias (2023) |
 | 5.4 | Persistence of Redis | Redis documentation (persistence) |
 | 5.6.2 | Budget per variant through systemd slices | systemd.resource-control, Docker Compose |
 | 5.10, 5.14 | Throttling status of the Pi, kernel and page size | Raspberry Pi documentation |
