@@ -109,7 +109,7 @@ docker compose --profile tools run --rm figures --evaluation results/<auswertung
 
 Format der Kampagnen, Phasen, Ergebnisdateien und Auswertung beschreibt [tools/orchestrate/README.md](tools/orchestrate/README.md). Die Messungen der Arbeit laufen auf dem Raspberry Pi mit separatem Lastgenerator ([infra/pi/README.md](infra/pi/README.md)).
 
-**Stand (2026-11-16).** Der zweite Messdurchlauf läuft, Ergebnisse folgen etwa Anfang Dezember. Eine zweite unabhängige Prüfung fand Unstimmigkeiten in der Messkette, deshalb wird die Messung mit unverändertem Plan vollständig wiederholt (DECISIONS.md 5.14, Abschnitt „Zweiter Durchlauf“). Alle Ergebnisse des ersten Durchlaufs liegen unverändert in `results/run1/`, die Tabelle unten verweist auf sie.
+**Stand (2026-12-01).** Der zweite Messdurchlauf ist am 2026-11-30 abgeschlossen und am 2026-12-01 ausgewertet. Er wiederholte die Messung mit unverändertem Plan und korrigierter Messkette, nachdem eine zweite unabhängige Prüfung Unstimmigkeiten gefunden hatte (DECISIONS.md 5.14, Abschnitt „Zweiter Durchlauf“). Ausgewertet wird nur er, die Tabelle unten verweist auf seine Berichte. Der erste Durchlauf liegt unverändert in `results/run1/`.
 
 Ein einzelner manueller k6-Lauf gegen den Front-Nginx:
 
@@ -155,7 +155,7 @@ Node-Pakete sind exakt gepinnt und per `package-lock.json` reproduzierbar, PHP-P
 
 Beide PHP-Prototypen verwenden `pm = static` mit `pm.max_children = 550` (`prototypes/*/fpm-pool.conf`). Pro SSE-Verbindung belegt PHP-FPM einen Worker (DECISIONS.md 5.5). Liegt `pm.max_children` unter der Zielzahl von 500 Clients, misst der Vergleich eine Konfigurationsgrenze statt eines Architekturunterschieds. Jenseits von 550 Clients zeigt die Skalierungsreihe genau diese Grenze (Anteil bedienter Clients).
 
-Speicherbedarf bei 500 gleichzeitigen SSE-Clients im Produktionsbetrieb (lokal, 2026-10-16, noch mit PHP 8.4 und Laravel 12, Spitze des Working Sets der Zelle, `results/run1/2026-10-16_verification-2/`):
+Speicherbedarf bei 500 gleichzeitigen SSE-Clients im Produktionsbetrieb (lokale Vorprüfung vom 2026-10-16, noch mit PHP 8.4 und Laravel 12, kein Ergebnis der Arbeit, Spitze des Working Sets der Zelle, `results/run1/2026-10-16_verification-2/`):
 
 | Zelle | Working-Set-Spitze |
 | --- | --- |
@@ -214,24 +214,25 @@ Strg-C beendet eine Kampagne nach dem laufenden Lauf geordnet. Bereits gemessene
 
 ## Ergebnisse
 
-`results/` enthält pro Kampagne ein Verzeichnis mit Kampagnendefinition, Ereignisprotokoll, einem JSON-Protokoll pro Lauf und der Kampagnenauswertung (Aufbau in DECISIONS.md 5.16). Die Ergebnisse werden versioniert. Der größte Teil sind Rohdaten einzelner Läufe. Rohdaten, Auswertung und Abbildungen von Block 1 liegen seit 2026-11-07 im Repository. Block 2 mit der Replikation, die Reihen und die Gesamtauswertung liegen seit 2026-11-15 im Repository.
+`results/` enthält pro Kampagne ein Verzeichnis mit Kampagnendefinition, Ereignisprotokoll, einem JSON-Protokoll pro Lauf und der Kampagnenauswertung (Aufbau in DECISIONS.md 5.16). Die Ergebnisse werden versioniert. Der größte Teil sind Rohdaten einzelner Läufe. Rohdaten und Auswertung des zweiten Durchlaufs liegen seit 2026-12-01 im Repository, die des ersten Durchlaufs in `results/run1/`.
 
 Die wichtigsten Berichte:
 
 | Bericht | Inhalt |
 | --- | --- |
-| [Belastungstest](results/run1/2026-10-22T13-43-23Z_burn-in.csv) | 24 Stunden Volllast auf dem Pi, Rohdaten (DECISIONS.md 5.14) |
-| [Ansturm, erster Durchgang](results/run1/2026-10-29T16-12-22-683Z_series/series.md) | 500 gleichzeitige Verbindungen direkt nach einem Neustart der Zelle, noch auf Commit `19faccf`. Gültig ist die Wiederholung nach Block 2 (DECISIONS.md 5.14) |
-| [Pilot](results/run1/2026-10-31T13-20-12-224Z_pilot/pilot.md) | Stabilität der Effekte, Grundlage für 90 Läufe je Laststufe (DECISIONS.md 5.9) |
-| [Letzte Prüfung vor Block 1](results/run1/2026-10-31T18-36-43Z_preflight-block1/report.md) | statische Prüfung mit dem Ergebnis „Freigabe mit Auflagen" (DECISIONS.md 5.14) |
-| [Block 1](results/run1/2026-10-31T19-08-30-054Z_schedule_block1.jsonl) | Protokoll des Zeitplans. Die 39 Kampagnen liegen als `…_b1-c<Vergleich>-<Laststufe>` in `results/`, die Prüfung vor Block 2 steht in DECISIONS.md 5.14 |
-| [Block 2](results/run1/2026-11-07T20-37-14-477Z_schedule_block2.jsonl) | Protokoll des Zeitplans. Die 39 Kampagnen liegen als `…_b2-c<Vergleich>-<Laststufe>` in `results/`, statt `b2-c02-baseline` gilt `rerun-b2-c02-baseline`. Die Prüfung vor der Auswertung steht in DECISIONS.md 5.14 |
-| [Auswertung](results/run1/2026-11-15T12-18-19-281Z_evaluation/evaluation.md) | Tests, Effektstärken, Sensitivitätsanalyse, zeitliche Diagnose und Bewertung der Hypothesen aus Block 1, Replikation durch Block 2, H4 und H11 aus den Reihen, nachträgliche Sensitivitätsanalyse zu H11 (DECISIONS.md 5.8, 5.17, 5.18) |
-| [Skalierung, Sättigung und Ansturm](results/run1/2026-11-15T12-18-08-204Z_series/series.md) | Skalierungsreihe bis 1 000 Clients, Sättigungstest bis 1 000 Events/s mit nachträglicher Sensitivitätsanalyse zur Senderate, wiederholter Ansturm. Vorprüfung als `…_probe-sat-…`, Protokoll des Ablaufs mit dem Leeren von Redis in [2026-11-15_series-run.log](results/run1/2026-11-15_series-run.log) (DECISIONS.md 5.9, 5.17) |
-| [Abbildungen](results/run1/2026-11-15T13-38-35-822Z_figures/figures.md) | Übersichten der Unterschiede, Boxplots aller Vergleiche je Messgröße, Streuung des Working Set, Skalierung und Sättigung (DECISIONS.md 5.24, 5.25) |
-| [Beschreibende Auswertung Block 1](results/run1/2026-11-07T20-22-02-396Z_block1-descriptive/block1-descriptive.md) | Verteilungen je Variante, Grundlast von Redis, auffällige Läufe, Paare mit Differenz null, Messbetrieb und Front-Nginx, ohne Tests |
-| [Beschreibende Auswertung Block 2](results/run1/2026-11-15T12-18-39-442Z_block2-descriptive/block2-descriptive.md) | dieselben Inhalte für Block 2, mit der Wiederholung statt `b2-c02-baseline` |
-| [Code-Kennzahlen](results/run1/2026-10-31T18-44-47-671Z_code-metrics/metrics.md) | Komplexität und Wartbarkeit je Zelle (DECISIONS.md 5.22) |
+| [Belastungstest](results/run1/2026-10-22T13-43-23Z_burn-in.csv) | Vorbereitung, 24 Stunden Volllast auf dem Pi, Rohdaten (DECISIONS.md 5.14) |
+| [Pilot](results/run1/2026-10-31T13-20-12-224Z_pilot/pilot.md) | Vorbereitung, Stabilität der Effekte, Grundlage für 90 Läufe je Laststufe (DECISIONS.md 5.9) |
+| [Vorab-Check und Probelauf](results/2026-11-16T12-39-52-651Z_schedule_precheck.jsonl) | nicht ausgewertet, vor Block 1 des zweiten Durchlaufs (DECISIONS.md 5.14) |
+| [Block 1](results/2026-11-16T14-36-24-971Z_schedule_block1.jsonl) | Protokoll des Zeitplans. Die 39 Kampagnen liegen als `…_b1-c<Vergleich>-<Laststufe>` in `results/`. Nach dem Stromausfall vom 2026-11-23 folgten ein [Aufwärm-Probelauf](results/2026-11-23T06-15-52-646Z_schedule_rewarm.jsonl) und die [Neumessung der zwei offenen Kampagnen](results/2026-11-23T08-22-08-378Z_schedule_block1.jsonl) (DECISIONS.md 5.14) |
+| [Block 2](results/2026-11-23T16-28-32-903Z_schedule_block2.jsonl) | Protokoll des Zeitplans. Die 39 Kampagnen liegen als `…_b2-c<Vergleich>-<Laststufe>` in `results/` |
+| [Auswertung](results/2026-12-01T11-23-58-464Z_evaluation/evaluation.md) | Tests, Effektstärken, Sensitivitätsanalyse, zeitliche Diagnose und Bewertung der Hypothesen aus Block 1, Replikation durch Block 2, H4 und H11 aus den Reihen (DECISIONS.md 5.8, 5.17, 5.18) |
+| [Skalierung, Sättigung und Ansturm](results/2026-12-01T11-23-52-182Z_series/series.md) | Skalierungsreihe bis 1 000 Clients, Sättigungstest bis 1 000 Events/s und Ansturm, alle am 2026-11-30 als letzte Schritte von `run-all.sh`. Die Zeitpläne liegen als `2026-11-30T…_schedule_saturation*.jsonl`, `…_schedule_scaling.jsonl` und `…_schedule_storm.jsonl` in `results/` |
+| [Abbildungen](results/2026-12-01T11-28-13-682Z_figures/figures.md) | Übersichten der Unterschiede, Boxplots aller Vergleiche je Messgröße, Streuung des Working Set, Skalierung und Sättigung (DECISIONS.md 5.24, 5.25) |
+| [Beschreibende Auswertung Block 1](results/2026-12-01T11-47-35-541Z_block1-descriptive/block1-descriptive.md) | Verteilungen je Variante, Grundlast von Redis, auffällige Läufe, Paare mit Differenz null, Messbetrieb und Front-Nginx, ohne Tests |
+| [Beschreibende Auswertung Block 2](results/2026-12-01T11-47-36-998Z_block2-descriptive/block2-descriptive.md) | dieselben Inhalte für Block 2 |
+| [Code-Kennzahlen](results/2026-11-16T08-04-48-704Z_code-metrics/metrics.md) | Komplexität und Wartbarkeit je Zelle auf dem Code-Stand der Messung (DECISIONS.md 5.22) |
+
+Die Berichte des ersten Durchlaufs bleiben zur Nachvollziehbarkeit in `results/run1/`, darunter Auswertung, Reihen, Abbildungen, beschreibende Auswertungen, der erste Ansturm vom 2026-10-29 und die statische Prüfung vor Block 1 vom 2026-10-31. Sie werden nicht ausgewertet.
 
 Die lokalen Funktionsprüfungen sind bewusst kurz und keine Messergebnisse der Arbeit:
 
