@@ -1,6 +1,6 @@
 # Project Context
 
-Created on 2026-11-09 at commit `45d1d14`. Sections 6, 7 and 9 to 13 were updated on 2026-11-15 after the end of the first run. On 2026-11-16 a complete second run was started, the results in this file belong to the first run in `results/run1/` and will be replaced. This file records the research and project state of the thesis on event-driven notification systems with PHP and Node.js. It is written in English as a documented, provisional exception to the language rule in `DECISIONS.md` Section 7, which remains unchanged.
+Created on 2026-11-09 at commit `45d1d14`. Sections 6, 7 and 9 to 13 were updated on 2026-11-15 after the end of the first run. On 2026-11-16 a complete second run was started. It ended on 2026-11-30 and was evaluated on 2026-12-01, and on that day the values of the first run in sections 6, 7, 10 and 11 were replaced by those of the second run. Dated entries describe the course of the project. This file records the research and project state of the thesis on event-driven notification systems with PHP and Node.js. It is written in English as a documented, provisional exception to the language rule in `DECISIONS.md` Section 7, which remains unchanged.
 
 **How to read this file.** Important statements name their source file and section. Sources marked "outside this repository" are working files of the project that are not published here. Statements without a supporting project file are marked "unconfirmed". Dated decisions keep their original date, and later additions are named as such in Section 9. The binding wording of a decision remains the one in `DECISIONS.md`. Terms and literal German values are explained in `TERMINOLOGY.md`.
 
@@ -76,8 +76,8 @@ The study uses thirteen planned comparisons and not all possible pairs. The labe
 | Load levels | 10, 50 and 500 clients at 1 event per second | `tools/orchestrate/plan.json` |
 | One run | settling period of 10 s with clients connecting over the first 5 s, then 60 s hold time | `DECISIONS.md` 5.9 |
 | One campaign | one comparison at one level, priming run with 550 clients, 5 warm-up runs and 90 evaluated runs per variant, alternating A and B, random pause of 100 to 500 ms | `DECISIONS.md` 5.9 |
-| Pairs | runs with the same run number, A always before B, median distance 76 s in block 1 | `DECISIONS.md` 5.8, 5.14 |
-| Order | random order of the 39 campaigns per block, seed `20261016` for block 1 and `20261031` for block 2 | `DECISIONS.md` 5.9 |
+| Pairs | runs with the same run number, the order within a pair alternates with the run number (A, B and B, A) | `DECISIONS.md` 5.8, 5.14 |
+| Order | random order of the 39 campaigns per block, fixed seeds per schedule (20261116 to 20261121) | `DECISIONS.md` 5.9 |
 | Process state | variants keep running through the 95 runs of a campaign | `tools/orchestrate/run.js`, `DECISIONS.md` 5.8 |
 | Invalid runs | clients not connected in the settling period, error pages or failed handshakes, duplicate events, load generator above 80 %, k6 errors, no events, crashed or OOM-killed containers, failed resource measurement, throttling | `DECISIONS.md` 5.9 |
 | Abort rule | more than 5 % invalid runs per configuration ends a campaign in the strict phases | `DECISIONS.md` 5.9 |
@@ -106,7 +106,7 @@ The study uses thirteen planned comparisons and not all possible pairs. The labe
 | Production mode | production settings according to official documentation, checked by the orchestrator | `DECISIONS.md` 5.5, 5.16 |
 | Running services | only the two variants of the campaign and the shared services run. In comparisons 9 to 11 only the event source of the measured variant runs | `DECISIONS.md` 5.6.3 |
 | Clock | send and receive timestamps come from the load generator | `DECISIONS.md` 5.14 |
-| Budget use | at 500 clients the median CPU use per variant was 0.8 to 3.6 % of the 2 CPUs in block 1 and 0.7 to 3.5 % in block 2. The limit is a feature of the setup and not a bottleneck at the main load levels | `DECISIONS.md` 5.9 |
+| Budget use | at 500 clients the median CPU use per variant was 0.74 to 3.50 % of the 2 CPUs in block 1 and 0.74 to 3.54 % in block 2 (`cpu_cores_avg` in the run files). The limit is a feature of the setup and not a bottleneck at the main load levels | `DECISIONS.md` 5.9 |
 
 ## 6. Measures and statistical analysis
 
@@ -133,12 +133,12 @@ That is 156 tests per block. The temporal diagnosis covers 156 tests per block a
 **Statistical limits.**
 
 - The Wilcoxon tests with Holm correction remain the pre-specified decision rule. That is no proof of their statistical validity. Under serial dependence the p-values give no securely calibrated inference, and the family-wise error rate is not secured (`DECISIONS.md` 5.8).
-- The 90 pairs of a test share one process course, and A was always measured before B. Tests, median differences, intervals and effect sizes describe the campaign. Only block 1 and block 2 are separate executions of a comparison, and they share hardware, images, commit and load generator (`DECISIONS.md` 5.8, 5.23).
+- The 90 pairs of a test share one process course, and the order within a pair alternates but is not random. Tests, median differences, intervals and effect sizes describe the campaign. Only block 1 and block 2 are separate executions of a comparison, and they share hardware, images, commit and load generator (`DECISIONS.md` 5.8, 5.23).
 - Bootstrap intervals are read as nominal intervals within a campaign (`DECISIONS.md` 5.8).
 - The diagnosis confirms no test decision and is not a test of independence. About 2 to 3 false alarms per 156 tests are expected under independent differences, and about 4 to 5 over both blocks (`DECISIONS.md` 5.8).
-- The replication rule can fail for small differences or narrow intervals. A reconstruction within block 1, stricter than the real replication, suggested about 18 % for the working set with the same direction in 92 % (`DECISIONS.md` 5.8, `results/run1/2026-11-09_temporal-dependence-check/`).
-- Four tests of block 1 are decided differently by the Wilcoxon test and the sign test (`DECISIONS.md` 5.8).
-- Absolute values of variant and Redis are higher in block 2 than in block 1 because of a reboot of the Pi between the blocks. Within a campaign the median Redis difference of A and B over the run pairs was at most 2.4 MiB, single pairs up to 4.9 MiB, and this median changed by at most 0.1 MiB from block 1, so the paired differences are not affected (`DECISIONS.md` 5.14).
+- The replication rule can fail for small differences or narrow intervals. In the second run, 21, 17, 7 and 27 of 39 tests met the rule for latency, CPU time, working set and connection setup, while the direction agreed in 30, 34, 37 and 33 (`DECISIONS.md` 5.8, `evaluation.md`).
+- Five tests of each block are decided differently by the Wilcoxon test and the sign test (`DECISIONS.md` 5.8, sensitivity analysis in `evaluation.md`).
+- In the second run, a power failure restarted the Pi during block 1. After the restart the working set of Redis was about 10 MiB lower, in the two repeated campaigns and in all of block 2, because the kernel kept more of its file cache as inactive. Both variants of a campaign share the same Redis, so the paired differences are not affected, only absolute values of variant and Redis together (`DECISIONS.md` 5.14).
 - The highest sustainable rate of the saturation test is the highest passed test level, not a measured technical limit. The true limit lies between it and the next tested level or above (`DECISIONS.md` 5.17).
 - Memory at 10 and 50 clients shows the size of the PHP-FPM pool and not the cost per connection (`DECISIONS.md` 5.5).
 - The H4 limit is partly set by the configuration of 550 workers. Further tensions between hypotheses are listed in `DECISIONS.md` 5.18.
@@ -146,7 +146,7 @@ That is 156 tests per block. The temporal diagnosis covers 156 tests per block a
 
 ## 7. Hypotheses
 
-The wording and rules are taken unchanged from `tools/orchestrate/plan.json`. The hypotheses were fixed before data collection, and the general decision rules on 2026-10-17 (`DECISIONS.md` 5.18). The outcomes come from `results/run1/2026-11-15T12-18-19-281Z_evaluation/evaluation.json`. H1 to H3 and H5 to H10 are results of the pre-specified rules for block 1 and are identical to the evaluation of 2026-11-09. H4 and H11 use the scaling series and the saturation test in `results/run1/2026-11-15T12-18-08-204Z_series/`.
+The wording and rules are taken unchanged from `tools/orchestrate/plan.json`. The hypotheses were fixed before data collection, and the general decision rules on 2026-10-17 (`DECISIONS.md` 5.18). The outcomes come from `results/2026-12-01T11-23-58-464Z_evaluation/evaluation.json` of the second run. H1 to H3 and H5 to H10 are results of the pre-specified rules for block 1. H4 and H11 use the scaling series and the saturation test in `results/2026-12-01T11-23-52-182Z_series/`. Compared with the first run, only H7 changed its outcome, from `nicht bestätigt` to `bestätigt`.
 
 General decision rules:
 
@@ -190,7 +190,7 @@ Outcome of the pre-specified rule with the scaling series. `bestätigt`, with 11
 
 Decision rule. Comparisons 5 to 8: |δ| < 0.33 for the latency at all load levels. For the connection setup time and the working set, the median difference between Laravel and the minimal implementation is larger than between Express and the minimal implementation at the same transport and load level, and the Laravel effect is significant.
 
-Block 1 outcome of the pre-specified rule. `nicht bestätigt`, with 18 cases `erfüllt`, 5 `gegenteil` and 1 `unklar`.
+Block 1 outcome of the pre-specified rule. `nicht bestätigt`, with 19 cases `erfüllt`, 5 `gegenteil` and 0 `unklar`.
 
 **H6.** The framework-based PHP WebSocket variant (php-laravel-ws) has a consistently higher latency than the framework-based Node.js WebSocket variant (node-express-ws), because every event passes through an additional internal HTTP call from the listener to Reverb.
 
@@ -202,7 +202,7 @@ Block 1 outcome of the pre-specified rule. `bestätigt`, with 3 cases `erfüllt`
 
 Decision rule. Comparisons 9 and 10: the queue variant has a significantly higher latency at all load levels, and the median difference is larger for Laravel (comparison 10) than for BullMQ (comparison 9).
 
-Block 1 outcome of the pre-specified rule. `nicht bestätigt`, with 8 cases `erfüllt`, 1 `gegenteil` and 0 `unklar`.
+Block 1 outcome of the pre-specified rule. `bestätigt`, with 9 cases `erfüllt`, 0 `gegenteil` and 0 `unklar`.
 
 **H8.** With PHP and Server-Sent Events, Redis accounts for a substantial share of the total CPU time. For all other variants, its share is small.
 
@@ -214,7 +214,7 @@ Block 1 outcome of the pre-specified rule. `nicht bestätigt`, with 7 cases `erf
 
 Decision rule. Comparison 12: Server-Sent Events have a significantly lower CPU time and a significantly smaller working set at all load levels.
 
-Block 1 outcome of the pre-specified rule. `nicht bestätigt`, with 1 cases `erfüllt`, 5 `gegenteil` and 0 `unklar`.
+Block 1 outcome of the pre-specified rule. `nicht bestätigt`, with 0 cases `erfüllt`, 5 `gegenteil` and 1 `unklar`.
 
 **H10.** With PHP, the runtime model determines the transport comparison. PHP-FPM with Server-Sent Events (one worker per connection) requires a multiple of the memory of the Ratchet WebSocket server (one event loop) at 500 clients.
 
@@ -226,7 +226,7 @@ Block 1 outcome of the pre-specified rule. `bestätigt`, with 1 cases `erfüllt`
 
 Decision rule. In all four pairs of a Server-Sent Events variant and a WebSocket variant with the same language and framework choice, the WebSocket variant reaches the higher maximum sustainable event rate. Undecided in case of a tie, for example when both reach the highest step.
 
-Outcome of the pre-specified rule with the saturation test. `nicht bestätigt`, with 1 case `erfüllt`, 3 `gegenteil` and 0 `unklar`. A post-hoc sensitivity analysis of 2026-11-15 relates the total delivery to the events actually sent. It turns the pair php-minimal into `unklar` and leaves H11 `nicht bestätigt` (`DECISIONS.md` 5.17).
+Outcome of the pre-specified rule with the saturation test. `nicht bestätigt`, with 0 cases `erfüllt`, 3 `gegenteil` and 1 `unklar`. Both Node.js pairs reached 500 events/s with WebSocket and at least 1,000 with SSE, php-laravel 400 against at least 1,000. In php-minimal both transports passed the highest level of 1,000, so the order stays open (`DECISIONS.md` 5.17).
 
 ## 8. Research gap and literature status
 
@@ -282,33 +282,22 @@ The tests, test families, hypotheses and rules G1 to G4 were fixed before data c
 
 ## 10. Measurement and evaluation status
 
-Status on 2026-11-16. A second independent check found inconsistencies in the measurement chain, so the measurement is repeated completely with an unchanged plan (`DECISIONS.md` 5.14, second run). Only the second run will be evaluated. The table below describes the first run, its files are in `results/run1/`.
+Status on 2026-12-01. The second run is complete and evaluated. Only it is evaluated, the first run stays in `results/run1/` (`DECISIONS.md` 5.14).
 
 | Item | Status | Source |
 |---|---|---|
-| Pilot | complete | `results/run1/2026-10-31T13-20-12-224Z_pilot/` |
-| Block 1 | complete, 2026-10-31 to 2026-11-07, commit `ac47cb7`, 39 campaigns, 7,410 runs, 7,020 evaluated runs, all valid | `DECISIONS.md` 5.14 |
-| Evaluation of both blocks | `results/run1/2026-11-15T12-18-19-281Z_evaluation/`, block 1 identical to `results/run1/2026-11-09T00-26-22-566Z_evaluation/` | `DECISIONS.md` 5.8 |
-| Figures | `results/run1/2026-11-15T13-38-35-822Z_figures/` | `DECISIONS.md` 5.25 |
-| Descriptive evaluation of block 2 | `results/run1/2026-11-15T12-18-39-442Z_block2-descriptive/` | `DECISIONS.md` 5.14 |
-| Code metrics | `results/run1/2026-10-31T18-44-47-671Z_code-metrics/` | `DECISIONS.md` 5.22 |
-| Block 2 | complete, 2026-11-07 to 2026-11-14, commit `ac47cb7`, 39 campaigns, 7,410 runs, 7,020 evaluated runs, all valid. The first campaign after a reboot of the Pi, `b2-c02-baseline`, had a distorted working set and is replaced by `rerun-b2-c02-baseline` | `DECISIONS.md` 5.14 |
-| Connection storm | first run of 2026-10-29 on commit `19faccf`. The repeat of 2026-11-14 on commit `ac47cb7` is the one that counts | `DECISIONS.md` 5.14 |
-| Scaling series, saturation test, `probe-sat-` | complete on 2026-11-14 and 2026-11-15 on commit `ac47cb7`, Redis emptied before each schedule, results in `results/run1/2026-11-15T12-18-08-204Z_series/` | `DECISIONS.md` 5.9, 5.17 |
-| Replication | assessed with the pre-specified rule. Replicated are 23, 24, 14 and 31 of 39 tests for latency, CPU time, working set and connection setup, with the same direction in 33, 37, 37 and 35 | `DECISIONS.md` 5.8 |
+| Pilot | complete, basis of the 90 runs | `results/run1/2026-10-31T13-20-12-224Z_pilot/` |
+| Pre-check and trial run | 2026-11-16, not evaluated | `results/2026-11-16T12-39-52-651Z_schedule_precheck.jsonl` |
+| Block 1 | 2026-11-16 to 2026-11-23, commit `d05adf56`, 39 campaigns, 7,410 runs, 7,020 evaluated runs, all valid. A power failure on 2026-11-23 interrupted the block for 5.7 h, the two open campaigns `b1-c02-baseline` and `b1-c12-medium` were measured again in full | `DECISIONS.md` 5.14, `block1-descriptive.md` |
+| Block 2 | 2026-11-23 to 2026-11-30, commit `d05adf56`, 39 campaigns, 7,410 runs, 7,020 evaluated runs, all valid | `block2-descriptive.md` |
+| Saturation test, scaling series, connection storm | 2026-11-30, in this order, as the last steps of `run-all.sh` | `results/2026-12-01T11-23-52-182Z_series/` |
+| Evaluation | `results/2026-12-01T11-23-58-464Z_evaluation/` | `DECISIONS.md` 5.8 |
+| Figures | `results/2026-12-01T11-28-13-682Z_figures/` | `DECISIONS.md` 5.25 |
+| Descriptive evaluation | `results/2026-12-01T11-47-35-541Z_block1-descriptive/`, `results/2026-12-01T11-47-36-998Z_block2-descriptive/` | `DECISIONS.md` 5.14 |
+| Code metrics | `results/2026-11-16T08-04-48-704Z_code-metrics/` | `DECISIONS.md` 5.22 |
+| Replication | assessed with the pre-specified rule. Replicated are 21, 17, 7 and 27 of 39 tests for latency, CPU time, working set and connection setup, with the same direction in 30, 34, 37 and 33 | `DECISIONS.md` 5.8 |
 
-Block 1 counts of the temporal diagnosis, from `results/run1/2026-11-09T00-26-22-566Z_evaluation/evaluation.json`. The last column counts the tests that are significant after Holm correction under the pre-specified rule, 128 in total. This is a count and no confirmation.
-
-| Measure | `ohne Befund` | `nur linearer Trend` | `Reststruktur` | `nicht bestimmbar` | Significant after Holm |
-|---|---|---|---|---|---|
-| `latency_mean_ms` | 39 | 0 | 0 | 0 | 26 |
-| `cpu_seconds_total` | 34 | 4 | 1 | 0 | 36 |
-| `working_set_peak_bytes_total` | 7 | 5 | 27 | 0 | 39 |
-| `connect_mean_ms` | 39 | 0 | 0 | 0 | 27 |
-
-In block 1, 8 of 39 campaigns ran with at least one process that an earlier campaign had already used.
-
-**Updated on 2026-11-15.** Status of block 2, replication, storm, scaling and saturation, H4, H11 and the figures. The temporal diagnosis of block 2 is in the evaluation and is not repeated in the table above.
+Significant after Holm correction in block 1 are 26, 35, 39 and 28 of 39 tests for latency, CPU time, working set and connection setup, 128 in total. This is a count and no confirmation. The counts of the temporal diagnosis are in `evaluation.md`. In block 1, 8 of 39 campaigns ran with at least one process that an earlier campaign had already used.
 
 ## 11. Open tasks
 
@@ -316,7 +305,7 @@ In block 1, 8 of 39 campaigns ran with at least one process that an earlier camp
 |---|---|
 | Choose the final title with the supervisor | `DECISIONS.md` Section 6 |
 | Receive the supervisor's feedback on the refined research question. No feedback is documented | `DECISIONS.md` 5.23 |
-| Complete the second run (about two weeks, `tools/orchestrate/run-all.sh`), then evaluate it and replace the numbers of the first run in this file | `DECISIONS.md` 5.14 |
+| Second run complete and evaluated on 2026-12-01, values of the first run in this file replaced where found | `DECISIONS.md` 5.14 |
 | Check figures in the thesis document | `DECISIONS.md` Section 6 |
 
 ## 12. Claims that the data do and do not support
@@ -342,6 +331,6 @@ Source is `DECISIONS.md` 5.8, 5.15, 5.23 and `LITERATUR.md`.
 |---|---|---|
 | The rise in PHP-FPM memory after the priming run comes from each worker using more memory at its second use | unconfirmed, the pattern fits 550 workers but the mechanism was not measured | `DECISIONS.md` 5.5 |
 | Cause of the slow Node.js runs at 500 clients | unconfirmed, not investigated | `DECISIONS.md` 5.14 |
-| Cause of the difference in comparison 6, where Express is not on the WebSocket path | unconfirmed, not investigated | `prototypes/node-express/ws.js`, `results/run1/2026-11-09T00-26-22-566Z_evaluation/` |
+| Cause of the difference in comparison 6, where Express is not on the WebSocket path | unconfirmed, not investigated | `prototypes/node-express/ws.js`, `results/2026-12-01T11-23-58-464Z_evaluation/` |
 | The higher memory of Redis in block 2 and of both variants in the first campaign after the reboot comes from file pages charged to the cgroup that read them first | unconfirmed, fits the data but was not measured | `DECISIONS.md` 5.14 |
 | Cause of the send rate below 99 % at 1,000 events/s with `php-minimal-sse` and `php-laravel-sse` | not determined, attributed neither to Redis nor to the variant. The lower values of `php-laravel-ws` and `php-laravel-sse-queue` come from late events of an earlier level | `DECISIONS.md` 5.17 |
