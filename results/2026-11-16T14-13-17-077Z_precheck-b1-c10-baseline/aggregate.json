@@ -1,0 +1,1090 @@
+{
+  "schema": "eda-thesis/aggregate/2",
+  "name": "precheck-b1-c10-baseline",
+  "phase": "main",
+  "block": 1,
+  "campaign_dir": "2026-11-16T14-13-17-077Z_precheck-b1-c10-baseline",
+  "started_at": "2026-11-16T14:13:17.077Z",
+  "finished_at": "2026-11-16T14:21:34.185Z",
+  "aborted": false,
+  "abort_reason": null,
+  "settings": {
+    "name": "precheck-b1-c10-baseline",
+    "phase": "main",
+    "block": 1,
+    "warmupRuns": 1,
+    "settleSeconds": 10,
+    "connectSpreadSeconds": 5,
+    "primeClients": 550,
+    "primeHoldSeconds": 5,
+    "restartSettleMs": 5000,
+    "alternateOrder": true,
+    "pauseMinMs": 100,
+    "pauseMaxMs": 500,
+    "reportEvery": 0,
+    "maxFailureRate": 0.05,
+    "minPairs": 20,
+    "requireProduction": true,
+    "requireAllConnected": true,
+    "bootstrapSeed": 20261016,
+    "bootstrapResamples": 10000,
+    "resourceIntervalMs": 250,
+    "producerSettleMs": 3000,
+    "saturation": {
+      "minDeliveryRatio": 0.99,
+      "maxP95LatencyMs": 1000
+    },
+    "scaling": {
+      "minServedRatio": 0.99
+    },
+    "sut": {
+      "ssh": "pi@192.168.50.10",
+      "repoDir": "/home/pi/eda-notification-thesis",
+      "pi": true,
+      "targetBaseUrl": "http://192.168.50.10:8080",
+      "redisHost": "192.168.50.10"
+    }
+  },
+  "configs": [
+    {
+      "name": "php-laravel-sse",
+      "cell": "php-laravel-sse",
+      "language": "php",
+      "variant": "framework",
+      "transport": "sse",
+      "queue": false,
+      "services": [
+        "php-laravel-fpm"
+      ],
+      "front": {
+        "mode": "fastcgi",
+        "host": "php-laravel-fpm",
+        "port": 9000,
+        "script": "/var/www/public/index.php",
+        "scriptName": "/index.php",
+        "root": "/var/www/public"
+      },
+      "producer": "pubsub",
+      "script": "sse-feasibility.js",
+      "metric": "sse_event_latency_ms",
+      "metricPrefix": "sse",
+      "extra_env_keys": []
+    },
+    {
+      "name": "php-laravel-sse-queue",
+      "cell": "php-laravel-sse-queue",
+      "language": "php",
+      "variant": "framework",
+      "transport": "sse",
+      "queue": true,
+      "services": [
+        "php-laravel-fpm-queue",
+        "php-laravel-queue-worker"
+      ],
+      "front": {
+        "mode": "fastcgi",
+        "host": "php-laravel-fpm-queue",
+        "port": 9000,
+        "script": "/var/www/public/index.php",
+        "scriptName": "/index.php",
+        "root": "/var/www/public"
+      },
+      "producer": "laravel",
+      "script": "sse-feasibility.js",
+      "metric": "sse_event_latency_ms",
+      "metricPrefix": "sse",
+      "extra_env_keys": []
+    }
+  ],
+  "comparisons": [
+    [
+      "php-laravel-sse",
+      "php-laravel-sse-queue"
+    ]
+  ],
+  "tested_measures": [
+    "latency_mean_ms",
+    "cpu_seconds_total",
+    "working_set_peak_bytes_total",
+    "connect_mean_ms"
+  ],
+  "note": "p-Werte hier unkorrigiert; Holm-Korrektur über alle Kampagnen in evaluate.js (DECISIONS.md 5.15).",
+  "context": {
+    "campaign": {
+      "name": "precheck-b1-c10-baseline",
+      "phase": "main",
+      "block": 1,
+      "dir": "2026-11-16T14-13-17-077Z_precheck-b1-c10-baseline",
+      "file": "campaigns/run2/precheck/precheck-b1-c10-baseline.json"
+    },
+    "topology": "zwei Rechner (SUT-Seite per ssh)",
+    "git": {
+      "load": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 529
+      },
+      "sut": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 4
+      }
+    },
+    "k6_version": "k6 v1.2.1 (go1.26.4, linux/amd64)\nExtensions:\n  github.com/phymbert/xk6-sse v0.1.12, k6/x/sse [js]",
+    "sut_host": {
+      "model": "Raspberry Pi 5 Model B Rev 1.1",
+      "kernel": "6.18.50+rpt-rpi-v8",
+      "arch": "arm64",
+      "cpus": 4,
+      "mem_total_bytes": 4189671424,
+      "swap_total_bytes": 0,
+      "cgroup_v2": true,
+      "cgroup_controllers": [
+        "cpuset",
+        "cpu",
+        "io",
+        "memory",
+        "pids"
+      ],
+      "memory_controller": true,
+      "cpu_governor": "performance",
+      "cpu_freq_khz": 2400000,
+      "temp_c": 49.05,
+      "throttled": "0x0",
+      "docker_disk_free_bytes": 1877671903232,
+      "docker_disk_total_bytes": 1968554557440,
+      "sampled_at": "2026-11-16T14:13:35.288Z",
+      "throttled_source": "vcgencmd"
+    },
+    "containers": {
+      "php-laravel-fpm": {
+        "image": "eda-thesis-php-laravel:latest",
+        "image_id": "sha256:bac774a8e00a333a0bfe0dd53f668ec7d75fdec0daf83b17012ae030ccde532b",
+        "limits": {
+          "cpus": 2,
+          "memory_bytes": 1610612736,
+          "memory_swap_bytes": 1610612736,
+          "cgroup_parent": "eda_php_laravel_sse.slice",
+          "nofile": 8192
+        },
+        "runtime_env": {
+          "APP_ENV": "production",
+          "APP_DEBUG": "false",
+          "NODE_ENV": null,
+          "LOG_LEVEL": "warning",
+          "SESSION_DRIVER": "cookie",
+          "CACHE_STORE": "file",
+          "BROADCAST_CONNECTION": "reverb",
+          "QUEUE_CONNECTION": "redis",
+          "REDIS_CLIENT": "phpredis",
+          "REDIS_PREFIX": ""
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": {
+            "file": "/usr/local/etc/php/php.ini",
+            "display_errors": "0",
+            "opcache_enable_fpm": "On"
+          }
+        }
+      },
+      "php-laravel-fpm-queue": {
+        "image": "eda-thesis-php-laravel:latest",
+        "image_id": "sha256:bac774a8e00a333a0bfe0dd53f668ec7d75fdec0daf83b17012ae030ccde532b",
+        "limits": {
+          "cpus": 2,
+          "memory_bytes": 1610612736,
+          "memory_swap_bytes": 1610612736,
+          "cgroup_parent": "eda_php_laravel_sse_queue.slice",
+          "nofile": 8192
+        },
+        "runtime_env": {
+          "APP_ENV": "production",
+          "APP_DEBUG": "false",
+          "NODE_ENV": null,
+          "LOG_LEVEL": "warning",
+          "SESSION_DRIVER": "cookie",
+          "CACHE_STORE": "file",
+          "BROADCAST_CONNECTION": "reverb",
+          "QUEUE_CONNECTION": "redis",
+          "REDIS_CLIENT": "phpredis",
+          "REDIS_PREFIX": ""
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": {
+            "file": "/usr/local/etc/php/php.ini",
+            "display_errors": "0",
+            "opcache_enable_fpm": "On"
+          }
+        }
+      },
+      "php-laravel-queue-worker": {
+        "image": "eda-thesis-php-laravel:latest",
+        "image_id": "sha256:bac774a8e00a333a0bfe0dd53f668ec7d75fdec0daf83b17012ae030ccde532b",
+        "limits": {
+          "cpus": null,
+          "memory_bytes": null,
+          "memory_swap_bytes": null,
+          "cgroup_parent": "eda_php_laravel_sse_queue.slice",
+          "nofile": null
+        },
+        "runtime_env": {
+          "APP_ENV": "production",
+          "APP_DEBUG": "false",
+          "NODE_ENV": null,
+          "LOG_LEVEL": "warning",
+          "SESSION_DRIVER": "cookie",
+          "CACHE_STORE": "file",
+          "BROADCAST_CONNECTION": "reverb",
+          "QUEUE_CONNECTION": "redis",
+          "REDIS_CLIENT": "phpredis",
+          "REDIS_PREFIX": ""
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": {
+            "file": "/usr/local/etc/php/php.ini",
+            "display_errors": "0",
+            "opcache_enable_fpm": "On"
+          }
+        }
+      }
+    },
+    "orchestrator": {
+      "node": "v24.22.0",
+      "platform": "linux"
+    }
+  },
+  "scenarios": {
+    "baseline": {
+      "vus": 10,
+      "settle_seconds": 10,
+      "connect_spread_seconds": 5,
+      "hold_seconds": 20,
+      "event_rate_nominal_per_s": 1,
+      "runs_per_config": 5,
+      "warmup_runs": 1,
+      "configs": {
+        "php-laravel-sse": {
+          "cell": "php-laravel-sse",
+          "runs_measured": 4,
+          "runs_valid": 4,
+          "runs_invalid": 0,
+          "invalid_reasons": {},
+          "warmup_invalid": 0,
+          "describe": {
+            "latency_mean_ms": {
+              "n": 4,
+              "mean": 1.51375,
+              "min": 1.41,
+              "max": 1.625,
+              "median": 1.51,
+              "p95": 1.625,
+              "p99": 1.625,
+              "stddev": 0.08825861619883545,
+              "variance": 0.0077895833333333385
+            },
+            "latency_median_ms": {
+              "n": 4,
+              "mean": 1.625,
+              "min": 1,
+              "max": 2,
+              "median": 1.75,
+              "p95": 2,
+              "p99": 2,
+              "stddev": 0.47871355387816905,
+              "variance": 0.22916666666666666
+            },
+            "latency_p95_ms": {
+              "n": 4,
+              "mean": 2,
+              "min": 2,
+              "max": 2,
+              "median": 2,
+              "p95": 2,
+              "p99": 2,
+              "stddev": 0,
+              "variance": 0
+            },
+            "latency_p99_ms": {
+              "n": 4,
+              "mean": 2,
+              "min": 2,
+              "max": 2,
+              "median": 2,
+              "p95": 2,
+              "p99": 2,
+              "stddev": 0,
+              "variance": 0
+            },
+            "latency_max_ms": {
+              "n": 4,
+              "mean": 2,
+              "min": 2,
+              "max": 2,
+              "median": 2,
+              "p95": 2,
+              "p99": 2,
+              "stddev": 0,
+              "variance": 0
+            },
+            "connect_mean_ms": {
+              "n": 4,
+              "mean": 8.75,
+              "min": 8.6,
+              "max": 9,
+              "median": 8.7,
+              "p95": 9,
+              "p99": 9,
+              "stddev": 0.19148542155126788,
+              "variance": 0.036666666666666764
+            },
+            "connect_p95_ms": {
+              "n": 4,
+              "mean": 11.437499999999998,
+              "min": 11.099999999999998,
+              "max": 11.549999999999999,
+              "median": 11.549999999999999,
+              "p95": 11.549999999999999,
+              "p99": 11.549999999999999,
+              "stddev": 0.2250000000000005,
+              "variance": 0.05062500000000023
+            },
+            "connected_ratio": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "served_ratio": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "delivery_ratio": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "events_lost": {
+              "n": 4,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": 0,
+              "variance": 0
+            },
+            "delivered_events_per_s": {
+              "n": 4,
+              "mean": 10,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "p95": 10,
+              "p99": 10,
+              "stddev": 0,
+              "variance": 0
+            },
+            "source_rate_eps": {
+              "n": 4,
+              "mean": 1.0000000013850414,
+              "min": 0.9999473711909899,
+              "max": 1.0000526343491762,
+              "median": 1,
+              "p95": 1.0000526343491762,
+              "p99": 1.0000526343491762,
+              "stddev": 0.000042973504408174825,
+              "variance": 1.846722081119421e-9
+            },
+            "cpu_seconds": {
+              "n": 4,
+              "mean": 0.082981,
+              "min": 0.082711,
+              "max": 0.08359,
+              "median": 0.08281150000000001,
+              "p95": 0.08359,
+              "p99": 0.08359,
+              "stddev": 0.0004136238226537053,
+              "variance": 1.7108466666666388e-7
+            },
+            "cpu_seconds_redis": {
+              "n": 4,
+              "mean": 0.045718,
+              "min": 0.044755,
+              "max": 0.04643,
+              "median": 0.045843499999999995,
+              "p95": 0.04643,
+              "p99": 0.04643,
+              "stddev": 0.0007019349447539024,
+              "variance": 4.927126666666639e-7
+            },
+            "cpu_seconds_total": {
+              "n": 4,
+              "mean": 0.128699,
+              "min": 0.128345,
+              "max": 0.129164,
+              "median": 0.1286435,
+              "p95": 0.129164,
+              "p99": 0.129164,
+              "stddev": 0.00034054955586522765,
+              "variance": 1.1597400000000382e-7
+            },
+            "cpu_seconds_nginx": {
+              "n": 4,
+              "mean": 0.014919499999999999,
+              "min": 0.014681,
+              "max": 0.015253,
+              "median": 0.014872,
+              "p95": 0.015253,
+              "p99": 0.015253,
+              "stddev": 0.0002834707509897034,
+              "variance": 8.035566666666641e-8
+            },
+            "cpu_cores_avg": {
+              "n": 4,
+              "mean": 0.0025993344676723397,
+              "min": 0.0025814880563082,
+              "max": 0.00263002233898625,
+              "median": 0.002592913737697454,
+              "p95": 0.00263002233898625,
+              "p99": 0.00263002233898625,
+              "stddev": 0.00002178072264891835,
+              "variance": 4.743998791091049e-10
+            },
+            "working_set_peak_bytes": {
+              "n": 4,
+              "mean": 1099899904,
+              "min": 1099300864,
+              "max": 1100500992,
+              "median": 1099898880,
+              "p95": 1100500992,
+              "p99": 1100500992,
+              "stddev": 524526.6123683971,
+              "variance": 275128167082.6667
+            },
+            "working_set_peak_bytes_redis": {
+              "n": 4,
+              "mean": 27951104,
+              "min": 27832320,
+              "max": 28057600,
+              "median": 27957248,
+              "p95": 28057600,
+              "p99": 28057600,
+              "stddev": 123379.60656985956,
+              "variance": 15222527317.333334
+            },
+            "working_set_peak_bytes_total": {
+              "n": 4,
+              "mean": 1127718912,
+              "min": 1127075840,
+              "max": 1128349696,
+              "median": 1127725056,
+              "p95": 1128349696,
+              "p99": 1128349696,
+              "stddev": 551111.1808458737,
+              "variance": 303723533653.3333
+            },
+            "working_set_avg_bytes": {
+              "n": 4,
+              "mean": 1099557777.7421587,
+              "min": 1098895549.0461538,
+              "max": 1100190336,
+              "median": 1099572612.9612403,
+              "p95": 1100190336,
+              "p99": 1100190336,
+              "stddev": 568784.3354138051,
+              "variance": 323515620212.1239
+            },
+            "mem_peak_kernel_bytes": {
+              "n": 4,
+              "mean": 1110040576,
+              "min": 1110040576,
+              "max": 1110040576,
+              "median": 1110040576,
+              "p95": 1110040576,
+              "p99": 1110040576,
+              "stddev": 0,
+              "variance": 0
+            },
+            "data_received_bytes_per_s": {
+              "n": 4,
+              "mean": 2165.3599654070294,
+              "min": 2153.8620770226917,
+              "max": 2179.0317089383616,
+              "median": 2164.2730378335327,
+              "p95": 2179.0317089383616,
+              "p99": 2179.0317089383616,
+              "stddev": 10.377154411845845,
+              "variance": 107.6853336872917
+            },
+            "connection_errors": {
+              "n": 4,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": 0,
+              "variance": 0
+            },
+            "loadgen_cpu_util_avg": {
+              "n": 4,
+              "mean": 0.005986166141569216,
+              "min": 0.005111887747118016,
+              "max": 0.006856048846114016,
+              "median": 0.005988363986522416,
+              "p95": 0.006856048846114016,
+              "p99": 0.006856048846114016,
+              "stddev": 0.000743562900604245,
+              "variance": 5.528857871549983e-7
+            },
+            "loadgen_cpu_util_max": {
+              "n": 4,
+              "mean": 0.05542084467662359,
+              "min": 0.04930156121610518,
+              "max": 0.060032894736842146,
+              "median": 0.05617446137677351,
+              "p95": 0.060032894736842146,
+              "p99": 0.060032894736842146,
+              "stddev": 0.004660466307234124,
+              "variance": 0.000021719946200864473
+            }
+          }
+        },
+        "php-laravel-sse-queue": {
+          "cell": "php-laravel-sse-queue",
+          "runs_measured": 4,
+          "runs_valid": 4,
+          "runs_invalid": 0,
+          "invalid_reasons": {},
+          "warmup_invalid": 0,
+          "describe": {
+            "latency_mean_ms": {
+              "n": 4,
+              "mean": 3.2674999999999996,
+              "min": 2.98,
+              "max": 3.51,
+              "median": 3.29,
+              "p95": 3.51,
+              "p99": 3.51,
+              "stddev": 0.22998188334446396,
+              "variance": 0.05289166666666662
+            },
+            "latency_median_ms": {
+              "n": 4,
+              "mean": 3.25,
+              "min": 3,
+              "max": 4,
+              "median": 3,
+              "p95": 4,
+              "p99": 4,
+              "stddev": 0.5,
+              "variance": 0.25
+            },
+            "latency_p95_ms": {
+              "n": 4,
+              "mean": 3.75,
+              "min": 3,
+              "max": 4,
+              "median": 4,
+              "p95": 4,
+              "p99": 4,
+              "stddev": 0.5,
+              "variance": 0.25
+            },
+            "latency_p99_ms": {
+              "n": 4,
+              "mean": 4,
+              "min": 4,
+              "max": 4,
+              "median": 4,
+              "p95": 4,
+              "p99": 4,
+              "stddev": 0,
+              "variance": 0
+            },
+            "latency_max_ms": {
+              "n": 4,
+              "mean": 4,
+              "min": 4,
+              "max": 4,
+              "median": 4,
+              "p95": 4,
+              "p99": 4,
+              "stddev": 0,
+              "variance": 0
+            },
+            "connect_mean_ms": {
+              "n": 4,
+              "mean": 8.75,
+              "min": 8.5,
+              "max": 8.9,
+              "median": 8.8,
+              "p95": 8.9,
+              "p99": 8.9,
+              "stddev": 0.19148542155126785,
+              "variance": 0.03666666666666676
+            },
+            "connect_p95_ms": {
+              "n": 4,
+              "mean": 11.299999999999999,
+              "min": 11,
+              "max": 11.549999999999999,
+              "median": 11.325,
+              "p95": 11.549999999999999,
+              "p99": 11.549999999999999,
+              "stddev": 0.2915475947422649,
+              "variance": 0.08499999999999992
+            },
+            "connected_ratio": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "served_ratio": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "delivery_ratio": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "events_lost": {
+              "n": 4,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": 0,
+              "variance": 0
+            },
+            "delivered_events_per_s": {
+              "n": 4,
+              "mean": 10,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "p95": 10,
+              "p99": 10,
+              "stddev": 0,
+              "variance": 0
+            },
+            "source_rate_eps": {
+              "n": 4,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "cpu_seconds": {
+              "n": 4,
+              "mean": 0.15009899999999998,
+              "min": 0.147954,
+              "max": 0.152271,
+              "median": 0.15008549999999998,
+              "p95": 0.152271,
+              "p99": 0.152271,
+              "stddev": 0.0017784748147406106,
+              "variance": 0.000003162972666666649
+            },
+            "cpu_seconds_redis": {
+              "n": 4,
+              "mean": 0.06277925,
+              "min": 0.060448,
+              "max": 0.06754,
+              "median": 0.0615645,
+              "p95": 0.06754,
+              "p99": 0.06754,
+              "stddev": 0.0032871926599050043,
+              "variance": 0.000010805635583333337
+            },
+            "cpu_seconds_total": {
+              "n": 4,
+              "mean": 0.21287825,
+              "min": 0.208692,
+              "max": 0.21791699999999997,
+              "median": 0.21245199999999997,
+              "p95": 0.21791699999999997,
+              "p99": 0.21791699999999997,
+              "stddev": 0.0042049680438738125,
+              "variance": 0.000017681756249999955
+            },
+            "cpu_seconds_nginx": {
+              "n": 4,
+              "mean": 0.016385749999999998,
+              "min": 0.016172,
+              "max": 0.016602,
+              "median": 0.0163845,
+              "p95": 0.016602,
+              "p99": 0.016602,
+              "stddev": 0.00018090582264445427,
+              "variance": 3.272691666666674e-8
+            },
+            "cpu_cores_avg": {
+              "n": 4,
+              "mean": 0.0046518691782103105,
+              "min": 0.004616717006718856,
+              "max": 0.004685405704790916,
+              "median": 0.004652677000665736,
+              "p95": 0.004685405704790916,
+              "p99": 0.004685405704790916,
+              "stddev": 0.000028418662287167638,
+              "variance": 8.076203661920842e-10
+            },
+            "working_set_peak_bytes": {
+              "n": 4,
+              "mean": 1150766080,
+              "min": 1150201856,
+              "max": 1151356928,
+              "median": 1150752768,
+              "p95": 1151356928,
+              "p99": 1151356928,
+              "stddev": 488190.67994927283,
+              "variance": 238330139989.33334
+            },
+            "working_set_peak_bytes_redis": {
+              "n": 4,
+              "mean": 28094464,
+              "min": 27885568,
+              "max": 28577792,
+              "median": 27957248,
+              "p95": 28577792,
+              "p99": 28577792,
+              "stddev": 325539.67663967883,
+              "variance": 105976081066.66667
+            },
+            "working_set_peak_bytes_total": {
+              "n": 4,
+              "mean": 1178701824,
+              "min": 1178533888,
+              "max": 1179037696,
+              "median": 1178617856,
+              "p95": 1179037696,
+              "p99": 1179037696,
+              "stddev": 230616.0764560875,
+              "variance": 53183774720
+            },
+            "working_set_avg_bytes": {
+              "n": 4,
+              "mean": 1150310251.7862594,
+              "min": 1149803232,
+              "max": 1150819445.2519083,
+              "median": 1150309164.946565,
+              "p95": 1150819445.2519083,
+              "p99": 1150819445.2519083,
+              "stddev": 423306.4182046239,
+              "variance": 179188323693.22794
+            },
+            "mem_peak_kernel_bytes": {
+              "n": 4,
+              "mean": 1173856256,
+              "min": 1173856256,
+              "max": 1173856256,
+              "median": 1173856256,
+              "p95": 1173856256,
+              "p99": 1173856256,
+              "stddev": 0,
+              "variance": 0
+            },
+            "data_received_bytes_per_s": {
+              "n": 4,
+              "mean": 2442.1772375161663,
+              "min": 2434.2970207500116,
+              "max": 2461.5771904655658,
+              "median": 2436.4173694245446,
+              "p95": 2461.5771904655658,
+              "p99": 2461.5771904655658,
+              "stddev": 12.989893214448248,
+              "variance": 168.73732572276865
+            },
+            "connection_errors": {
+              "n": 4,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": 0,
+              "variance": 0
+            },
+            "loadgen_cpu_util_avg": {
+              "n": 4,
+              "mean": 0.005671514305045172,
+              "min": 0.004680546319504875,
+              "max": 0.006545151112154146,
+              "median": 0.005730179894260834,
+              "p95": 0.006545151112154146,
+              "p99": 0.006545151112154146,
+              "stddev": 0.0007876374539003528,
+              "variance": 6.203727587866304e-7
+            },
+            "loadgen_cpu_util_max": {
+              "n": 4,
+              "mean": 0.057892798705037996,
+              "min": 0.05432098765432103,
+              "max": 0.0625,
+              "median": 0.057375103582915477,
+              "p95": 0.0625,
+              "p99": 0.0625,
+              "stddev": 0.00350105055818104,
+              "variance": 0.00001225735501093977
+            }
+          }
+        }
+      },
+      "comparisons": [
+        {
+          "a": "php-laravel-sse",
+          "b": "php-laravel-sse-queue",
+          "cell_a": "php-laravel-sse",
+          "cell_b": "php-laravel-sse-queue",
+          "measures": {
+            "latency_mean_ms": {
+              "n_pairs": 4,
+              "n_pairs_nonzero": 4,
+              "n_pairs_zero_diff": 0,
+              "conclusive": false,
+              "wilcoxon": {
+                "W": 0,
+                "w_plus": 0,
+                "w_minus": 10,
+                "z": null,
+                "p": 0.125,
+                "method": "exakt"
+              },
+              "cliffs_delta": -1,
+              "cliffs_magnitude": "groß",
+              "rank_biserial": -1,
+              "median_diff": -1.7275,
+              "median_diff_ci95": [
+                -2.0999999999999996,
+                -1.46
+              ],
+              "bootstrap": {
+                "resamples": 10000,
+                "seed": 3208924923
+              },
+              "pairs": {
+                "run_indices": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "dropped_run_indices": [],
+                "a": [
+                  1.625,
+                  1.41,
+                  1.52,
+                  1.5
+                ],
+                "b": [
+                  3.2,
+                  3.51,
+                  2.98,
+                  3.38
+                ]
+              }
+            },
+            "cpu_seconds_total": {
+              "n_pairs": 4,
+              "n_pairs_nonzero": 4,
+              "n_pairs_zero_diff": 0,
+              "conclusive": false,
+              "wilcoxon": {
+                "W": 0,
+                "w_plus": 0,
+                "w_minus": 10,
+                "z": null,
+                "p": 0.125,
+                "method": "exakt"
+              },
+              "cliffs_delta": -1,
+              "cliffs_magnitude": "groß",
+              "rank_biserial": -1,
+              "median_diff": -0.08355349999999999,
+              "median_diff_ci95": [
+                -0.08957199999999998,
+                -0.080038
+              ],
+              "bootstrap": {
+                "resamples": 10000,
+                "seed": 4102340173
+              },
+              "pairs": {
+                "run_indices": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "dropped_run_indices": [],
+                "a": [
+                  0.128654,
+                  0.128633,
+                  0.129164,
+                  0.128345
+                ],
+                "b": [
+                  0.208692,
+                  0.21024199999999998,
+                  0.214662,
+                  0.21791699999999997
+                ]
+              }
+            },
+            "working_set_peak_bytes_total": {
+              "n_pairs": 4,
+              "n_pairs_nonzero": 4,
+              "n_pairs_zero_diff": 0,
+              "conclusive": false,
+              "wilcoxon": {
+                "W": 0,
+                "w_plus": 0,
+                "w_minus": 10,
+                "z": null,
+                "p": 0.125,
+                "method": "exakt"
+              },
+              "cliffs_delta": -1,
+              "cliffs_magnitude": "groß",
+              "rank_biserial": -1,
+              "median_diff": -50878464,
+              "median_diff_ci95": [
+                -51589120,
+                -50585600
+              ],
+              "bootstrap": {
+                "resamples": 10000,
+                "seed": 3068367143
+              },
+              "pairs": {
+                "run_indices": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "dropped_run_indices": [],
+                "a": [
+                  1127075840,
+                  1127501824,
+                  1127948288,
+                  1128349696
+                ],
+                "b": [
+                  1178664960,
+                  1178570752,
+                  1178533888,
+                  1179037696
+                ]
+              }
+            },
+            "connect_mean_ms": {
+              "n_pairs": 4,
+              "n_pairs_nonzero": 4,
+              "n_pairs_zero_diff": 0,
+              "conclusive": false,
+              "wilcoxon": {
+                "W": 5,
+                "w_plus": 5,
+                "w_minus": 5,
+                "z": 0,
+                "p": 0.9999999989999999,
+                "method": "Normalapproximation (Bindungs- und Stetigkeitskorrektur)"
+              },
+              "cliffs_delta": 0,
+              "cliffs_magnitude": "vernachlässigbar",
+              "rank_biserial": 0,
+              "median_diff": 0,
+              "median_diff_ci95": [
+                -0.3000000000000007,
+                0.3000000000000007
+              ],
+              "bootstrap": {
+                "resamples": 10000,
+                "seed": 3410764583
+              },
+              "pairs": {
+                "run_indices": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "dropped_run_indices": [],
+                "a": [
+                  8.6,
+                  8.8,
+                  8.6,
+                  9
+                ],
+                "b": [
+                  8.9,
+                  8.9,
+                  8.5,
+                  8.7
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "interim": [],
+  "saturation": null,
+  "scaling": null
+}

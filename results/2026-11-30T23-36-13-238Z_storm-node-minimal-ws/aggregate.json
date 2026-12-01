@@ -1,0 +1,505 @@
+{
+  "schema": "eda-thesis/aggregate/2",
+  "name": "storm-node-minimal-ws",
+  "phase": "storm",
+  "block": null,
+  "campaign_dir": "2026-11-30T23-36-13-238Z_storm-node-minimal-ws",
+  "started_at": "2026-11-30T23:36:13.238Z",
+  "finished_at": "2026-11-30T23:39:14.570Z",
+  "aborted": false,
+  "abort_reason": null,
+  "settings": {
+    "name": "storm-node-minimal-ws",
+    "phase": "storm",
+    "block": null,
+    "warmupRuns": 0,
+    "settleSeconds": 10,
+    "connectSpreadSeconds": 0,
+    "primeClients": 0,
+    "primeHoldSeconds": 5,
+    "restartSettleMs": 5000,
+    "alternateOrder": true,
+    "pauseMinMs": 100,
+    "pauseMaxMs": 500,
+    "reportEvery": 0,
+    "maxFailureRate": 1,
+    "minPairs": 20,
+    "requireProduction": false,
+    "requireAllConnected": false,
+    "bootstrapSeed": 20261016,
+    "bootstrapResamples": 10000,
+    "resourceIntervalMs": 250,
+    "producerSettleMs": 3000,
+    "saturation": {
+      "minDeliveryRatio": 0.99,
+      "maxP95LatencyMs": 1000
+    },
+    "scaling": {
+      "minServedRatio": 0.99
+    },
+    "sut": {
+      "ssh": "pi@192.168.50.10",
+      "repoDir": "/home/pi/eda-notification-thesis",
+      "pi": true,
+      "targetBaseUrl": "http://192.168.50.10:8080",
+      "redisHost": "192.168.50.10"
+    }
+  },
+  "configs": [
+    {
+      "name": "node-minimal-ws",
+      "cell": "node-minimal-ws",
+      "language": "node",
+      "variant": "minimal",
+      "transport": "ws",
+      "queue": false,
+      "services": [
+        "node-minimal-ws"
+      ],
+      "front": {
+        "mode": "http",
+        "host": "node-minimal-ws",
+        "port": 8080
+      },
+      "producer": "pubsub",
+      "script": "ws-skeleton.js",
+      "metric": "ws_event_latency_ms",
+      "metricPrefix": "ws",
+      "extra_env_keys": []
+    }
+  ],
+  "comparisons": [],
+  "tested_measures": [
+    "latency_mean_ms",
+    "cpu_seconds_total",
+    "working_set_peak_bytes_total",
+    "connect_mean_ms"
+  ],
+  "note": "p-Werte hier unkorrigiert; Holm-Korrektur über alle Kampagnen in evaluate.js (DECISIONS.md 5.15).",
+  "context": {
+    "campaign": {
+      "name": "storm-node-minimal-ws",
+      "phase": "storm",
+      "block": null,
+      "dir": "2026-11-30T23-36-13-238Z_storm-node-minimal-ws",
+      "file": "campaigns/run2/storm/storm-node-minimal-ws.json"
+    },
+    "topology": "zwei Rechner (SUT-Seite per ssh)",
+    "git": {
+      "load": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 16852
+      },
+      "sut": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 4
+      }
+    },
+    "k6_version": "k6 v1.2.1 (go1.26.4, linux/amd64)\nExtensions:\n  github.com/phymbert/xk6-sse v0.1.12, k6/x/sse [js]",
+    "sut_host": {
+      "model": "Raspberry Pi 5 Model B Rev 1.1",
+      "kernel": "6.18.50+rpt-rpi-v8",
+      "arch": "arm64",
+      "cpus": 4,
+      "mem_total_bytes": 4189671424,
+      "swap_total_bytes": 0,
+      "cgroup_v2": true,
+      "cgroup_controllers": [
+        "cpuset",
+        "cpu",
+        "io",
+        "memory",
+        "pids"
+      ],
+      "memory_controller": true,
+      "cpu_governor": "performance",
+      "cpu_freq_khz": 2400000,
+      "temp_c": 49.05,
+      "throttled": "0x0",
+      "docker_disk_free_bytes": 1875719458816,
+      "docker_disk_total_bytes": 1968554557440,
+      "sampled_at": "2026-11-30T23:36:33.147Z",
+      "throttled_source": "vcgencmd"
+    },
+    "containers": {
+      "node-minimal-ws": {
+        "image": "eda-thesis-node-minimal:latest",
+        "image_id": "sha256:9038f27999529d7facceed6c36eb070697913d96cf44efcbc5aa26ed71b65395",
+        "limits": {
+          "cpus": 2,
+          "memory_bytes": 1610612736,
+          "memory_swap_bytes": 1610612736,
+          "cgroup_parent": "eda_node_minimal_ws.slice",
+          "nofile": 8192
+        },
+        "runtime_env": {
+          "APP_ENV": null,
+          "APP_DEBUG": null,
+          "NODE_ENV": "production",
+          "LOG_LEVEL": null,
+          "SESSION_DRIVER": null,
+          "CACHE_STORE": null,
+          "BROADCAST_CONNECTION": null,
+          "QUEUE_CONNECTION": null,
+          "REDIS_CLIENT": null,
+          "REDIS_PREFIX": null
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": null
+        }
+      }
+    },
+    "orchestrator": {
+      "node": "v24.22.0",
+      "platform": "linux"
+    }
+  },
+  "scenarios": {
+    "storm-0500": {
+      "vus": 500,
+      "settle_seconds": 10,
+      "connect_spread_seconds": 0,
+      "hold_seconds": 20,
+      "event_rate_nominal_per_s": 1,
+      "runs_per_config": 3,
+      "warmup_runs": 0,
+      "configs": {
+        "node-minimal-ws": {
+          "cell": "node-minimal-ws",
+          "runs_measured": 3,
+          "runs_valid": 3,
+          "runs_invalid": 0,
+          "invalid_reasons": {},
+          "warmup_invalid": 0,
+          "describe": {
+            "latency_mean_ms": {
+              "n": 3,
+              "mean": 10.171966666666668,
+              "min": 10.0055,
+              "max": 10.263,
+              "median": 10.2474,
+              "p95": 10.263,
+              "p99": 10.263,
+              "stddev": 0.14437521717155422,
+              "variance": 0.020844203333333443
+            },
+            "latency_median_ms": {
+              "n": 3,
+              "mean": 10,
+              "min": 10,
+              "max": 10,
+              "median": 10,
+              "p95": 10,
+              "p99": 10,
+              "stddev": 0,
+              "variance": 0
+            },
+            "latency_p95_ms": {
+              "n": 3,
+              "mean": 18.333333333333332,
+              "min": 18,
+              "max": 19,
+              "median": 18,
+              "p95": 19,
+              "p99": 19,
+              "stddev": 0.5773502691896258,
+              "variance": 0.33333333333333337
+            },
+            "latency_p99_ms": {
+              "n": 3,
+              "mean": 21,
+              "min": 21,
+              "max": 21,
+              "median": 21,
+              "p95": 21,
+              "p99": 21,
+              "stddev": 0,
+              "variance": 0
+            },
+            "latency_max_ms": {
+              "n": 3,
+              "mean": 25,
+              "min": 24,
+              "max": 26,
+              "median": 25,
+              "p95": 26,
+              "p99": 26,
+              "stddev": 1,
+              "variance": 1
+            },
+            "connect_mean_ms": {
+              "n": 3,
+              "mean": 117.54,
+              "min": 98.11,
+              "max": 141.176,
+              "median": 113.334,
+              "p95": 141.176,
+              "p99": 141.176,
+              "stddev": 21.838908306048626,
+              "variance": 476.93791599999975
+            },
+            "connect_p95_ms": {
+              "n": 3,
+              "mean": 167.66666666666637,
+              "min": 136.29999999999973,
+              "max": 214.69999999999936,
+              "median": 152,
+              "p95": 214.69999999999936,
+              "p99": 214.69999999999936,
+              "stddev": 41.48160234770725,
+              "variance": 1720.723333333312
+            },
+            "connected_ratio": {
+              "n": 3,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "served_ratio": {
+              "n": 3,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "delivery_ratio": {
+              "n": 3,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0,
+              "variance": 0
+            },
+            "events_lost": {
+              "n": 3,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": 0,
+              "variance": 0
+            },
+            "delivered_events_per_s": {
+              "n": 3,
+              "mean": 500,
+              "min": 500,
+              "max": 500,
+              "median": 500,
+              "p95": 500,
+              "p99": 500,
+              "stddev": 0,
+              "variance": 0
+            },
+            "source_rate_eps": {
+              "n": 3,
+              "mean": 1.0000350895661174,
+              "min": 1,
+              "max": 1.0000526343491762,
+              "median": 1.0000526343491762,
+              "p95": 1.0000526343491762,
+              "p99": 1.0000526343491762,
+              "stddev": 0.000030388455665522534,
+              "variance": 9.234582377354285e-10
+            },
+            "cpu_seconds": {
+              "n": 3,
+              "mean": 1.008698,
+              "min": 0.989063,
+              "max": 1.044533,
+              "median": 0.992498,
+              "p95": 1.044533,
+              "p99": 1.044533,
+              "stddev": 0.031081509374546103,
+              "variance": 0.0009660602249999973
+            },
+            "cpu_seconds_redis": {
+              "n": 3,
+              "mean": 0.04031233333333333,
+              "min": 0.03967,
+              "max": 0.041048,
+              "median": 0.040219,
+              "p95": 0.041048,
+              "p99": 0.041048,
+              "stddev": 0.0006937249695184226,
+              "variance": 4.812543333333364e-7
+            },
+            "cpu_seconds_total": {
+              "n": 3,
+              "mean": 1.0490103333333334,
+              "min": 1.030111,
+              "max": 1.084752,
+              "median": 1.032168,
+              "p95": 1.084752,
+              "p99": 1.084752,
+              "stddev": 0.030970273882116893,
+              "variance": 0.0009591578643333317
+            },
+            "cpu_seconds_nginx": {
+              "n": 3,
+              "mean": 0.4504646666666667,
+              "min": 0.439925,
+              "max": 0.464014,
+              "median": 0.447455,
+              "p95": 0.464014,
+              "p99": 0.464014,
+              "stddev": 0.012323292998761858,
+              "variance": 0.00015186355033333302
+            },
+            "cpu_cores_avg": {
+              "n": 3,
+              "mean": 0.031013874888616105,
+              "min": 0.030220388526886306,
+              "max": 0.0320016237745098,
+              "median": 0.0308196123644522,
+              "p95": 0.0320016237745098,
+              "p99": 0.0320016237745098,
+              "stddev": 0.0009063681360600579,
+              "variance": 8.215031980649836e-7
+            },
+            "working_set_peak_bytes": {
+              "n": 3,
+              "mean": 70711978.66666667,
+              "min": 70262784,
+              "max": 71528448,
+              "median": 70344704,
+              "p95": 71528448,
+              "p99": 71528448,
+              "stddev": 708268.558391048,
+              "variance": 501644350805.3333
+            },
+            "working_set_peak_bytes_redis": {
+              "n": 3,
+              "mean": 28012544,
+              "min": 27840512,
+              "max": 28098560,
+              "median": 28098560,
+              "p95": 28098560,
+              "p99": 28098560,
+              "stddev": 148984.08226384455,
+              "variance": 22196256768
+            },
+            "working_set_peak_bytes_total": {
+              "n": 3,
+              "mean": 98630314.66666667,
+              "min": 98091008,
+              "max": 99622912,
+              "median": 98177024,
+              "p95": 99622912,
+              "p99": 99622912,
+              "stddev": 860689.7162562902,
+              "variance": 740786787669.3333
+            },
+            "working_set_avg_bytes": {
+              "n": 3,
+              "mean": 60395329.53483943,
+              "min": 54274678.15384615,
+              "max": 64605068.5112782,
+              "median": 62306241.93939394,
+              "p95": 64605068.5112782,
+              "p99": 64605068.5112782,
+              "stddev": 5423829.910463774,
+              "variance": 29417930897641.465
+            },
+            "mem_peak_kernel_bytes": {
+              "n": 3,
+              "mean": 72034986.66666667,
+              "min": 70393856,
+              "max": 73039872,
+              "median": 72671232,
+              "p95": 73039872,
+              "p99": 73039872,
+              "stddev": 1433163.0267367817,
+              "variance": 2053956261205.3333
+            },
+            "data_received_bytes_per_s": {
+              "n": 3,
+              "mean": 78073.00593034615,
+              "min": 77247.27993491046,
+              "max": 79020.63522272777,
+              "median": 77951.10263340021,
+              "p95": 79020.63522272777,
+              "p99": 79020.63522272777,
+              "stddev": 892.9403981017533,
+              "variance": 797342.5545621177
+            },
+            "connection_errors": {
+              "n": 3,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": 0,
+              "variance": 0
+            },
+            "loadgen_cpu_util_avg": {
+              "n": 3,
+              "mean": 0.011908354968961995,
+              "min": 0.010877281947261674,
+              "max": 0.012976626593055096,
+              "median": 0.011871156366569213,
+              "p95": 0.012976626593055096,
+              "p99": 0.012976626593055096,
+              "stddev": 0.0010501665522527172,
+              "variance": 0.000001102849787470359
+            },
+            "loadgen_cpu_util_max": {
+              "n": 3,
+              "mean": 0.08471080361754557,
+              "min": 0.06885245901639347,
+              "max": 0.0943708609271523,
+              "median": 0.09090909090909094,
+              "p95": 0.0943708609271523,
+              "p99": 0.0943708609271523,
+              "stddev": 0.013842372738485065,
+              "variance": 0.0001916112830311545
+            }
+          }
+        }
+      },
+      "comparisons": []
+    }
+  },
+  "interim": [],
+  "saturation": null,
+  "scaling": null,
+  "storm": {
+    "configs": {
+      "node-minimal-ws": [
+        {
+          "scenario": "storm-0500",
+          "clients": 500,
+          "runs": 3,
+          "runs_valid": 3,
+          "invalid_reasons": {},
+          "connected_ratio_median": 1,
+          "served_ratio_median": 1,
+          "served_ratio_min": 1,
+          "connect_mean_median_ms": 113.334,
+          "latency_mean_median_ms": 10.2474,
+          "working_set_peak_total_max_bytes": 99622912,
+          "mem_peak_kernel_max_bytes": 73039872
+        }
+      ]
+    }
+  }
+}

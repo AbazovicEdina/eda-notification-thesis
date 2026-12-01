@@ -1,0 +1,549 @@
+{
+  "schema": "eda-thesis/aggregate/2",
+  "name": "storm-php-laravel-sse-queue",
+  "phase": "storm",
+  "block": null,
+  "campaign_dir": "2026-11-30T23-42-18-069Z_storm-php-laravel-sse-queue",
+  "started_at": "2026-11-30T23:42:18.069Z",
+  "finished_at": "2026-11-30T23:45:50.784Z",
+  "aborted": false,
+  "abort_reason": null,
+  "settings": {
+    "name": "storm-php-laravel-sse-queue",
+    "phase": "storm",
+    "block": null,
+    "warmupRuns": 0,
+    "settleSeconds": 10,
+    "connectSpreadSeconds": 0,
+    "primeClients": 0,
+    "primeHoldSeconds": 5,
+    "restartSettleMs": 5000,
+    "alternateOrder": true,
+    "pauseMinMs": 100,
+    "pauseMaxMs": 500,
+    "reportEvery": 0,
+    "maxFailureRate": 1,
+    "minPairs": 20,
+    "requireProduction": false,
+    "requireAllConnected": false,
+    "bootstrapSeed": 20261016,
+    "bootstrapResamples": 10000,
+    "resourceIntervalMs": 250,
+    "producerSettleMs": 3000,
+    "saturation": {
+      "minDeliveryRatio": 0.99,
+      "maxP95LatencyMs": 1000
+    },
+    "scaling": {
+      "minServedRatio": 0.99
+    },
+    "sut": {
+      "ssh": "pi@192.168.50.10",
+      "repoDir": "/home/pi/eda-notification-thesis",
+      "pi": true,
+      "targetBaseUrl": "http://192.168.50.10:8080",
+      "redisHost": "192.168.50.10"
+    }
+  },
+  "configs": [
+    {
+      "name": "php-laravel-sse-queue",
+      "cell": "php-laravel-sse-queue",
+      "language": "php",
+      "variant": "framework",
+      "transport": "sse",
+      "queue": true,
+      "services": [
+        "php-laravel-fpm-queue",
+        "php-laravel-queue-worker"
+      ],
+      "front": {
+        "mode": "fastcgi",
+        "host": "php-laravel-fpm-queue",
+        "port": 9000,
+        "script": "/var/www/public/index.php",
+        "scriptName": "/index.php",
+        "root": "/var/www/public"
+      },
+      "producer": "laravel",
+      "script": "sse-feasibility.js",
+      "metric": "sse_event_latency_ms",
+      "metricPrefix": "sse",
+      "extra_env_keys": []
+    }
+  ],
+  "comparisons": [],
+  "tested_measures": [
+    "latency_mean_ms",
+    "cpu_seconds_total",
+    "working_set_peak_bytes_total",
+    "connect_mean_ms"
+  ],
+  "note": "p-Werte hier unkorrigiert; Holm-Korrektur über alle Kampagnen in evaluate.js (DECISIONS.md 5.15).",
+  "context": {
+    "campaign": {
+      "name": "storm-php-laravel-sse-queue",
+      "phase": "storm",
+      "block": null,
+      "dir": "2026-11-30T23-42-18-069Z_storm-php-laravel-sse-queue",
+      "file": "campaigns/run2/storm/storm-php-laravel-sse-queue.json"
+    },
+    "topology": "zwei Rechner (SUT-Seite per ssh)",
+    "git": {
+      "load": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 16864
+      },
+      "sut": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 4
+      }
+    },
+    "k6_version": "k6 v1.2.1 (go1.26.4, linux/amd64)\nExtensions:\n  github.com/phymbert/xk6-sse v0.1.12, k6/x/sse [js]",
+    "sut_host": {
+      "model": "Raspberry Pi 5 Model B Rev 1.1",
+      "kernel": "6.18.50+rpt-rpi-v8",
+      "arch": "arm64",
+      "cpus": 4,
+      "mem_total_bytes": 4189671424,
+      "swap_total_bytes": 0,
+      "cgroup_v2": true,
+      "cgroup_controllers": [
+        "cpuset",
+        "cpu",
+        "io",
+        "memory",
+        "pids"
+      ],
+      "memory_controller": true,
+      "cpu_governor": "performance",
+      "cpu_freq_khz": 2400000,
+      "temp_c": 49.05,
+      "throttled": "0x0",
+      "docker_disk_free_bytes": 1875745714176,
+      "docker_disk_total_bytes": 1968554557440,
+      "sampled_at": "2026-11-30T23:42:38.287Z",
+      "throttled_source": "vcgencmd"
+    },
+    "containers": {
+      "php-laravel-fpm-queue": {
+        "image": "eda-thesis-php-laravel:latest",
+        "image_id": "sha256:bac774a8e00a333a0bfe0dd53f668ec7d75fdec0daf83b17012ae030ccde532b",
+        "limits": {
+          "cpus": 2,
+          "memory_bytes": 1610612736,
+          "memory_swap_bytes": 1610612736,
+          "cgroup_parent": "eda_php_laravel_sse_queue.slice",
+          "nofile": 8192
+        },
+        "runtime_env": {
+          "APP_ENV": "production",
+          "APP_DEBUG": "false",
+          "NODE_ENV": null,
+          "LOG_LEVEL": "warning",
+          "SESSION_DRIVER": "cookie",
+          "CACHE_STORE": "file",
+          "BROADCAST_CONNECTION": "reverb",
+          "QUEUE_CONNECTION": "redis",
+          "REDIS_CLIENT": "phpredis",
+          "REDIS_PREFIX": ""
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": {
+            "file": "/usr/local/etc/php/php.ini",
+            "display_errors": "0",
+            "opcache_enable_fpm": "On"
+          }
+        }
+      },
+      "php-laravel-queue-worker": {
+        "image": "eda-thesis-php-laravel:latest",
+        "image_id": "sha256:bac774a8e00a333a0bfe0dd53f668ec7d75fdec0daf83b17012ae030ccde532b",
+        "limits": {
+          "cpus": null,
+          "memory_bytes": null,
+          "memory_swap_bytes": null,
+          "cgroup_parent": "eda_php_laravel_sse_queue.slice",
+          "nofile": null
+        },
+        "runtime_env": {
+          "APP_ENV": "production",
+          "APP_DEBUG": "false",
+          "NODE_ENV": null,
+          "LOG_LEVEL": "warning",
+          "SESSION_DRIVER": "cookie",
+          "CACHE_STORE": "file",
+          "BROADCAST_CONNECTION": "reverb",
+          "QUEUE_CONNECTION": "redis",
+          "REDIS_CLIENT": "phpredis",
+          "REDIS_PREFIX": ""
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": {
+            "file": "/usr/local/etc/php/php.ini",
+            "display_errors": "0",
+            "opcache_enable_fpm": "On"
+          }
+        }
+      }
+    },
+    "orchestrator": {
+      "node": "v24.22.0",
+      "platform": "linux"
+    }
+  },
+  "scenarios": {
+    "storm-0500": {
+      "vus": 500,
+      "settle_seconds": 10,
+      "connect_spread_seconds": 0,
+      "hold_seconds": 20,
+      "event_rate_nominal_per_s": 1,
+      "runs_per_config": 3,
+      "warmup_runs": 0,
+      "configs": {
+        "php-laravel-sse-queue": {
+          "cell": "php-laravel-sse-queue",
+          "runs_measured": 3,
+          "runs_valid": 1,
+          "runs_invalid": 2,
+          "invalid_reasons": {
+            "sut_container_failed:php-laravel-fpm-queue(OOM),php-laravel-queue-worker(OOM)": 2
+          },
+          "warmup_invalid": 0,
+          "describe": {
+            "latency_mean_ms": {
+              "n": 1,
+              "mean": 12.1537,
+              "min": 12.1537,
+              "max": 12.1537,
+              "median": 12.1537,
+              "p95": 12.1537,
+              "p99": 12.1537,
+              "stddev": null,
+              "variance": null
+            },
+            "latency_median_ms": {
+              "n": 1,
+              "mean": 12,
+              "min": 12,
+              "max": 12,
+              "median": 12,
+              "p95": 12,
+              "p99": 12,
+              "stddev": null,
+              "variance": null
+            },
+            "latency_p95_ms": {
+              "n": 1,
+              "mean": 21,
+              "min": 21,
+              "max": 21,
+              "median": 21,
+              "p95": 21,
+              "p99": 21,
+              "stddev": null,
+              "variance": null
+            },
+            "latency_p99_ms": {
+              "n": 1,
+              "mean": 23,
+              "min": 23,
+              "max": 23,
+              "median": 23,
+              "p95": 23,
+              "p99": 23,
+              "stddev": null,
+              "variance": null
+            },
+            "latency_max_ms": {
+              "n": 1,
+              "mean": 24,
+              "min": 24,
+              "max": 24,
+              "median": 24,
+              "p95": 24,
+              "p99": 24,
+              "stddev": null,
+              "variance": null
+            },
+            "connect_mean_ms": {
+              "n": 2,
+              "mean": 31315.73519002375,
+              "min": 4972.43,
+              "max": 57659.0403800475,
+              "median": 31315.73519002375,
+              "p95": 57659.0403800475,
+              "p99": 57659.0403800475,
+              "stddev": 37255.05947746513,
+              "variance": 1387939456.6694646
+            },
+            "connect_p95_ms": {
+              "n": 2,
+              "mean": 38811.55,
+              "min": 5841.1,
+              "max": 71782,
+              "median": 38811.55,
+              "p95": 71782,
+              "p99": 71782,
+              "stddev": 46627.25754754402,
+              "variance": 2174101146.405
+            },
+            "connected_ratio": {
+              "n": 3,
+              "mean": 0.34800000000000003,
+              "min": 0,
+              "max": 1,
+              "median": 0.044,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0.5650769859054604,
+              "variance": 0.31931199999999993
+            },
+            "served_ratio": {
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "min": 0,
+              "max": 1,
+              "median": 0,
+              "p95": 1,
+              "p99": 1,
+              "stddev": 0.5773502691896258,
+              "variance": 0.33333333333333337
+            },
+            "delivery_ratio": {
+              "n": 1,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": null,
+              "variance": null
+            },
+            "events_lost": {
+              "n": 1,
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "median": 0,
+              "p95": 0,
+              "p99": 0,
+              "stddev": null,
+              "variance": null
+            },
+            "delivered_events_per_s": {
+              "n": 1,
+              "mean": 500,
+              "min": 500,
+              "max": 500,
+              "median": 500,
+              "p95": 500,
+              "p99": 500,
+              "stddev": null,
+              "variance": null
+            },
+            "source_rate_eps": {
+              "n": 1,
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "median": 1,
+              "p95": 1,
+              "p99": 1,
+              "stddev": null,
+              "variance": null
+            },
+            "cpu_seconds": {
+              "n": 1,
+              "mean": 12.829528999999999,
+              "min": 12.829528999999999,
+              "max": 12.829528999999999,
+              "median": 12.829528999999999,
+              "p95": 12.829528999999999,
+              "p99": 12.829528999999999,
+              "stddev": null,
+              "variance": null
+            },
+            "cpu_seconds_redis": {
+              "n": 3,
+              "mean": 0.24038066666666666,
+              "min": 0.045362,
+              "max": 0.445501,
+              "median": 0.230279,
+              "p95": 0.445501,
+              "p99": 0.445501,
+              "stddev": 0.20026067407839548,
+              "variance": 0.04010433758233334
+            },
+            "cpu_seconds_total": {
+              "n": 1,
+              "mean": 13.27503,
+              "min": 13.27503,
+              "max": 13.27503,
+              "median": 13.27503,
+              "p95": 13.27503,
+              "p99": 13.27503,
+              "stddev": null,
+              "variance": null
+            },
+            "cpu_seconds_nginx": {
+              "n": 3,
+              "mean": 0.323472,
+              "min": 0.165631,
+              "max": 0.619097,
+              "median": 0.185688,
+              "p95": 0.619097,
+              "p99": 0.619097,
+              "stddev": 0.2562150976835674,
+              "variance": 0.065646176281
+            },
+            "cpu_cores_avg": {
+              "n": 1,
+              "mean": 0.39388213803266603,
+              "min": 0.39388213803266603,
+              "max": 0.39388213803266603,
+              "median": 0.39388213803266603,
+              "p95": 0.39388213803266603,
+              "p99": 0.39388213803266603,
+              "stddev": null,
+              "variance": null
+            },
+            "working_set_peak_bytes": {
+              "n": 3,
+              "mean": 1550569472,
+              "min": 1431846912,
+              "max": 1610022912,
+              "median": 1609838592,
+              "p95": 1610022912,
+              "p99": 1610022912,
+              "stddev": 102816794.26621315,
+              "variance": 10571293183180800
+            },
+            "working_set_peak_bytes_redis": {
+              "n": 3,
+              "mean": 29913088,
+              "min": 27852800,
+              "max": 31510528,
+              "median": 30375936,
+              "p95": 31510528,
+              "p99": 31510528,
+              "stddev": 1872275.2825970864,
+              "variance": 3505414733824
+            },
+            "working_set_peak_bytes_total": {
+              "n": 3,
+              "mean": 1580157610.6666667,
+              "min": 1463025664,
+              "max": 1640030208,
+              "median": 1637416960,
+              "p95": 1640030208,
+              "p99": 1640030208,
+              "stddev": 101447656.27514274,
+              "variance": 10291626963719510
+            },
+            "working_set_avg_bytes": {
+              "n": 3,
+              "mean": 1432670281.5550392,
+              "min": 1312145190.7878788,
+              "max": 1565641422.1298702,
+              "median": 1420224231.7473683,
+              "p95": 1565641422.1298702,
+              "p99": 1565641422.1298702,
+              "stddev": 127205593.20646784,
+              "variance": 16181262943009376
+            },
+            "mem_peak_kernel_bytes": {
+              "n": 1,
+              "mean": 1439322112,
+              "min": 1439322112,
+              "max": 1439322112,
+              "median": 1439322112,
+              "p95": 1439322112,
+              "p99": 1439322112,
+              "stddev": null,
+              "variance": null
+            },
+            "data_received_bytes_per_s": {
+              "n": 3,
+              "mean": 44551.738484544716,
+              "min": 7250.90695041516,
+              "max": 113164.53349550048,
+              "median": 13239.775007718503,
+              "p95": 113164.53349550048,
+              "p99": 113164.53349550048,
+              "stddev": 59495.826446596446,
+              "variance": 3539753364.5635247
+            },
+            "connection_errors": {
+              "n": 3,
+              "mean": 179,
+              "min": 0,
+              "max": 500,
+              "median": 37,
+              "p95": 500,
+              "p99": 500,
+              "stddev": 278.60904507930104,
+              "variance": 77623
+            },
+            "loadgen_cpu_util_avg": {
+              "n": 3,
+              "mean": 0.009874732503631948,
+              "min": 0.004996576221860782,
+              "max": 0.012639457703714219,
+              "median": 0.011988163585320843,
+              "p95": 0.012639457703714219,
+              "p99": 0.012639457703714219,
+              "stddev": 0.004237139664821195,
+              "variance": 0.000017953352539201064
+            },
+            "loadgen_cpu_util_max": {
+              "n": 3,
+              "mean": 0.08570376507410475,
+              "min": 0.07787903893951942,
+              "max": 0.09942004971002483,
+              "median": 0.07981220657277,
+              "p95": 0.09942004971002483,
+              "p99": 0.09942004971002483,
+              "stddev": 0.011917912251512211,
+              "variance": 0.00014203663243474485
+            }
+          }
+        }
+      },
+      "comparisons": []
+    }
+  },
+  "interim": [],
+  "saturation": null,
+  "scaling": null,
+  "storm": {
+    "configs": {
+      "php-laravel-sse-queue": [
+        {
+          "scenario": "storm-0500",
+          "clients": 500,
+          "runs": 3,
+          "runs_valid": 1,
+          "invalid_reasons": {
+            "sut_container_failed:php-laravel-fpm-queue(OOM),php-laravel-queue-worker(OOM)": 2
+          },
+          "connected_ratio_median": 0.044,
+          "served_ratio_median": 0,
+          "served_ratio_min": 0,
+          "connect_mean_median_ms": 31315.73519002375,
+          "latency_mean_median_ms": 12.1537,
+          "working_set_peak_total_max_bytes": 1640030208,
+          "mem_peak_kernel_max_bytes": 1439322112
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "schema": "eda-thesis/run/2",
+  "run": {
+    "id": "baseline_node-minimal-ws_run0072",
+    "config": "node-minimal-ws",
+    "cell": "node-minimal-ws",
+    "scenario": "baseline",
+    "phase": "main",
+    "block": 1,
+    "run_index": 72,
+    "warmup": false,
+    "valid": false,
+    "invalid_reason": "container_not_running:node-minimal-ws,redis",
+    "started_at": "2026-11-23T02:37:16.925Z",
+    "ended_at": "2026-11-23T02:37:52.115Z"
+  },
+  "load": {
+    "vus": 10,
+    "settle_seconds": 10,
+    "connect_spread_seconds": 5,
+    "hold_seconds": 60,
+    "event_rate_nominal_per_s": 1,
+    "producer": "pubsub",
+    "script": "ws-skeleton.js",
+    "metric": "ws_event_latency_ms",
+    "target_base_url": "http://192.168.50.10:8080",
+    "front_mode": "http",
+    "extra_env_keys": []
+  },
+  "measures": {
+    "latency_mean_ms": null,
+    "latency_min_ms": null,
+    "latency_median_ms": null,
+    "latency_p90_ms": null,
+    "latency_p95_ms": null,
+    "latency_p99_ms": null,
+    "latency_max_ms": null,
+    "connect_mean_ms": null,
+    "connect_median_ms": null,
+    "connect_p95_ms": null,
+    "connect_max_ms": null,
+    "clients": 10,
+    "clients_connected_in_time": 0,
+    "clients_served": 0,
+    "connected_ratio": 0,
+    "served_ratio": 0,
+    "events_received": null,
+    "events_unique": null,
+    "events_expected": null,
+    "events_lost": null,
+    "events_duplicate": null,
+    "delivery_ratio": null,
+    "delivered_events_per_s": null,
+    "source_rate_eps": null,
+    "connection_errors": 0,
+    "checks_passed": 0,
+    "checks_failed": 10,
+    "data_received_bytes": 0,
+    "data_received_bytes_per_s": 0,
+    "data_sent_bytes": 0,
+    "data_sent_bytes_per_s": 0,
+    "cpu_seconds": null,
+    "cpu_cores_avg": null,
+    "working_set_avg_bytes": null,
+    "working_set_peak_bytes": null,
+    "mem_peak_bytes": null,
+    "mem_peak_kernel_bytes": null,
+    "mem_peak_kernel_new": null,
+    "cpu_seconds_redis": null,
+    "working_set_peak_bytes_redis": null,
+    "cpu_seconds_total": null,
+    "working_set_peak_bytes_total": null,
+    "cpu_seconds_nginx": null,
+    "working_set_peak_bytes_nginx": null,
+    "loadgen_cpu_util_avg": null,
+    "loadgen_cpu_util_max": null
+  },
+  "resources": null,
+  "loadgen": null,
+  "nginx": null,
+  "containers": [],
+  "context": {
+    "campaign": {
+      "name": "b1-c02-baseline",
+      "phase": "main",
+      "block": 1,
+      "dir": "2026-11-22T23-31-13-956Z_b1-c02-baseline",
+      "file": "campaigns/run2/block1/b1-c02-baseline.json"
+    },
+    "topology": "zwei Rechner (SUT-Seite per ssh)",
+    "git": {
+      "load": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 7773
+      },
+      "sut": {
+        "commit": "d05adf561b4bced1440879912ae9d821e8ca35c6",
+        "dirty_files": 0,
+        "untracked_files": 4
+      }
+    },
+    "k6_version": "k6 v1.2.1 (go1.26.4, linux/amd64)\nExtensions:\n  github.com/phymbert/xk6-sse v0.1.12, k6/x/sse [js]",
+    "sut_host": {
+      "model": "Raspberry Pi 5 Model B Rev 1.1",
+      "kernel": "6.18.50+rpt-rpi-v8",
+      "arch": "arm64",
+      "cpus": 4,
+      "mem_total_bytes": 4189671424,
+      "swap_total_bytes": 0,
+      "cgroup_v2": true,
+      "cgroup_controllers": [
+        "cpuset",
+        "cpu",
+        "io",
+        "memory",
+        "pids"
+      ],
+      "memory_controller": true,
+      "cpu_governor": "performance",
+      "cpu_freq_khz": 2400000,
+      "temp_c": 49.6,
+      "throttled": "0x0",
+      "docker_disk_free_bytes": 1876781441024,
+      "docker_disk_total_bytes": 1968554557440,
+      "sampled_at": "2026-11-22T23:31:23.729Z",
+      "throttled_source": "vcgencmd"
+    },
+    "containers": {
+      "node-minimal-ws": {
+        "image": "eda-thesis-node-minimal:latest",
+        "image_id": "sha256:9038f27999529d7facceed6c36eb070697913d96cf44efcbc5aa26ed71b65395",
+        "limits": {
+          "cpus": 2,
+          "memory_bytes": 1610612736,
+          "memory_swap_bytes": 1610612736,
+          "cgroup_parent": "eda_node_minimal_ws.slice",
+          "nofile": 8192
+        },
+        "runtime_env": {
+          "APP_ENV": null,
+          "APP_DEBUG": null,
+          "NODE_ENV": "production",
+          "LOG_LEVEL": null,
+          "SESSION_DRIVER": null,
+          "CACHE_STORE": null,
+          "BROADCAST_CONNECTION": null,
+          "QUEUE_CONNECTION": null,
+          "REDIS_CLIENT": null,
+          "REDIS_PREFIX": null
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": null
+        }
+      },
+      "php-minimal-ws": {
+        "image": "eda-thesis-php-minimal:latest",
+        "image_id": "sha256:5c661944cd5af98df29c07bfa773c9aadc93701146d66333b7538a78a7658b68",
+        "limits": {
+          "cpus": 2,
+          "memory_bytes": 1610612736,
+          "memory_swap_bytes": 1610612736,
+          "cgroup_parent": "eda_php_minimal_ws.slice",
+          "nofile": 8192
+        },
+        "runtime_env": {
+          "APP_ENV": null,
+          "APP_DEBUG": null,
+          "NODE_ENV": null,
+          "LOG_LEVEL": null,
+          "SESSION_DRIVER": null,
+          "CACHE_STORE": null,
+          "BROADCAST_CONNECTION": null,
+          "QUEUE_CONNECTION": null,
+          "REDIS_CLIENT": null,
+          "REDIS_PREFIX": null
+        },
+        "mode": {
+          "production": true,
+          "reasons": [],
+          "php_ini": {
+            "file": "/usr/local/etc/php/php.ini",
+            "display_errors": "0",
+            "opcache_enable_fpm": "On"
+          }
+        }
+      }
+    },
+    "orchestrator": {
+      "node": "v24.22.0",
+      "platform": "linux"
+    }
+  },
+  "k6_summary": {
+    "root_group": {
+      "name": "",
+      "path": "",
+      "id": "d41d8cd98f00b204e9800998ecf8427e",
+      "groups": {},
+      "checks": {
+        "WS-Handshake: HTTP 101": {
+          "id": "20ba6540eb4ddbfa0709fa07b4162a02",
+          "passes": 0,
+          "fails": 10,
+          "name": "WS-Handshake: HTTP 101",
+          "path": "::WS-Handshake: HTTP 101"
+        }
+      }
+    },
+    "metrics": {
+      "ws_sessions": {
+        "count": 10,
+        "rate": 0.2898378338335323
+      },
+      "checks": {
+        "passes": 0,
+        "fails": 10,
+        "value": 0
+      },
+      "vus": {
+        "max": 8,
+        "value": 2,
+        "min": 2
+      },
+      "ws_connecting": {
+        "p(95)": 30001.0868321,
+        "p(99)": 30001.092232820003,
+        "avg": 17873.7930703,
+        "min": 0.214592,
+        "med": 19583.9616005,
+        "max": 30001.093583,
+        "p(90)": 30001.0800812
+      },
+      "iteration_duration": {
+        "p(95)": 34276.82620035,
+        "p(99)": 34456.89536247,
+        "avg": 20125.087408400002,
+        "min": 0.409286,
+        "med": 21835.7347105,
+        "max": 34501.912653,
+        "p(90)": 34051.7397477
+      },
+      "vus_max": {
+        "max": 10,
+        "value": 10,
+        "min": 10
+      },
+      "ws_session_duration": {
+        "p(90)": 30001.143957700002,
+        "p(95)": 30001.15569235,
+        "p(99)": 30001.16508007,
+        "avg": 17873.861887900002,
+        "min": 0.258118,
+        "med": 19584.0380755,
+        "max": 30001.167427
+      },
+      "data_sent": {
+        "count": 0,
+        "rate": 0
+      },
+      "data_received": {
+        "count": 0,
+        "rate": 0
+      },
+      "iterations": {
+        "count": 10,
+        "rate": 0.2898378338335323
+      }
+    }
+  }
+}
