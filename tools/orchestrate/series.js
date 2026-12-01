@@ -122,7 +122,7 @@ const mib = (v) => (v == null ? '–' : (v / 2 ** 20).toFixed(0));
 const lines = [
   '# Skalierungsreihe und Sättigungstest',
   '',
-  `Erzeugt: ${generatedAt.toISOString()}. Beschreibende Auswertung ohne Signifikanztests. Jeder Wert ist der Median über die gültigen Läufe einer Stufe.`,
+  `Erzeugt: ${generatedAt.toISOString()}. Beschreibende Auswertung ohne Signifikanztests. Jeder Wert ist der Median über alle gemessenen Läufe einer Stufe, auch über ungültige, weil in diesen Phasen gerade Ausfälle zum Ergebnis gehören.`,
   '',
 ];
 
@@ -183,7 +183,7 @@ if (saturationCells.length) {
 const stormCells = Object.keys(series.storm).sort();
 if (stormCells.length) {
   lines.push('## Ansturm', '');
-  lines.push('Alle Clients verbinden sich im selben Moment, etwa nach einem Neustart des Servers. Jede Zelle wird einzeln gemessen. Die Speicherspitze laut Kernel ist der größte Höchstwert über die Läufe, als Summe über die Container der Zelle.', '');
+  lines.push('Alle Clients verbinden sich im selben Moment, etwa nach einem Neustart des Servers. Jede Zelle wird einzeln gemessen. Die Speicherspitze laut Kernel ist der größte Höchstwert über die Läufe, als Summe über die Container der Zelle. Läufe, in denen der Kernel einen Container wegen Speichermangels beendete, liefern keine Speicherspitze. Die Spalte zeigt dann den Höchstwert der übrigen Läufe.', '');
   lines.push('| Zelle | Clients | gültig | rechtzeitig verbunden | bedient (Median, Minimum) | Verbindungsaufbau (ms) | Latenz Mittel (ms) | Speicherspitze laut Kernel (MiB) | Gründe ungültiger Läufe |');
   lines.push('|---|---|---|---|---|---|---|---|---|');
   for (const cell of stormCells) {

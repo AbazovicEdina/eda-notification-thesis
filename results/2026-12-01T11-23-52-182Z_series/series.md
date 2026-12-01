@@ -1,6 +1,6 @@
 # Skalierungsreihe und Sättigungstest
 
-Erzeugt: 2026-12-01T11:23:52.182Z. Beschreibende Auswertung ohne Signifikanztests. Jeder Wert ist der Median über die gültigen Läufe einer Stufe.
+Erzeugt: 2026-12-01T11:23:52.182Z. Beschreibende Auswertung ohne Signifikanztests. Jeder Wert ist der Median über alle gemessenen Läufe einer Stufe, auch über ungültige, weil in diesen Phasen gerade Ausfälle zum Ergebnis gehören.
 
 ## Skalierungsreihe
 
@@ -308,7 +308,7 @@ War der Lastgenerator im Median mehr als 80.0 % ausgelastet oder ist seine Ausla
 
 ## Ansturm
 
-Alle Clients verbinden sich im selben Moment, etwa nach einem Neustart des Servers. Jede Zelle wird einzeln gemessen. Die Speicherspitze laut Kernel ist der größte Höchstwert über die Läufe, als Summe über die Container der Zelle.
+Alle Clients verbinden sich im selben Moment, etwa nach einem Neustart des Servers. Jede Zelle wird einzeln gemessen. Die Speicherspitze laut Kernel ist der größte Höchstwert über die Läufe, als Summe über die Container der Zelle. Läufe, in denen der Kernel einen Container wegen Speichermangels beendete, liefern keine Speicherspitze. Die Spalte zeigt dann den Höchstwert der übrigen Läufe.
 
 | Zelle | Clients | gültig | rechtzeitig verbunden | bedient (Median, Minimum) | Verbindungsaufbau (ms) | Latenz Mittel (ms) | Speicherspitze laut Kernel (MiB) | Gründe ungültiger Läufe |
 |---|---|---|---|---|---|---|---|---|
