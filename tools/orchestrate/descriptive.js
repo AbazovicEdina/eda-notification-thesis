@@ -10,14 +10,18 @@
 // test per test, the resolution of the connection setup time, the
 // measurement operation, the skewness in the pilot and the front Nginx.
 //
-// Usage: node tools/orchestrate/descriptive.js [--block 1] [--prefix <prefix>] [--rerun <name>,...] [--results results]
+// Usage: node tools/orchestrate/descriptive.js [--block 1] [--prefix <prefix>] [--rerun <name>,...] [--results results] [--pilot-results <dir>]
 // Output: results/<timestamp>_block<n>-descriptive/block<n>-descriptive.md and .json
+//
+// The pilot (part g) is read from --pilot-results. Without it, the results
+// folder is used if it contains pilot campaigns, otherwise its subfolder run1,
+// where the pilot lies since the second complete run (results/run1/README.md).
 
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { median, percentile, mean } from './stats.js';
-import { matchCampaigns, testsFor } from './assessment.js';
+import { matchCampaigns, testsFor, scheduleSpan } from './assessment.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -25,6 +29,7 @@ const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i === -1 ? fallback : args[i + 1]; };
 const BLOCK = Number(opt('block', 1));
 const RESULTS = path.resolve(REPO_ROOT, opt('results', 'results'));
+const PILOT_NAME = /_pilot-c\d\d-(baseline|medium|stress)$/;
 const plan = JSON.parse(readFileSync(path.join(__dirname, 'plan.json'), 'utf-8'));
 const MiB = 2 ** 20;
 // Criterion for runs clearly above the others (part c), fixed here and named in the output.
@@ -32,8 +37,8 @@ const HIGH_MS = 1.0;
 
 const dirs = readdirSync(RESULTS).filter((d) => statSync(path.join(RESULTS, d)).isDirectory()).sort();
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf-8'));
-const loadRuns = (dir) => {
-  const p = path.join(RESULTS, dir, 'runs');
+const loadRuns = (dir, base = RESULTS) => {
+  const p = path.join(base, dir, 'runs');
   return existsSync(p) ? readdirSync(p).filter((f) => f.endsWith('.json') && !f.startsWith('.')).sort().map((f) => readJson(path.join(p, f))) : [];
 };
 const num = (v, d = 3) => (v == null || !Number.isFinite(v) ? '–' : v.toFixed(d));
@@ -234,10 +239,11 @@ lines.push('');
 
 // f) Measurement operation
 lines.push('## f) Messbetrieb', '');
-const schedFile = readdirSync(RESULTS).filter((f) => f.endsWith(`_schedule_block${BLOCK}.jsonl`)).sort().at(-1);
-const sched = schedFile ? readFileSync(path.join(RESULTS, schedFile), 'utf-8').trim().split(/\r?\n/).map((l) => JSON.parse(l)) : [];
-const start = sched.find((e) => e.event === 'schedule_started')?.t ?? null;
-const end = sched.find((e) => e.event === 'schedule_finished')?.t ?? null;
+// All schedule logs of the block. A block resumed after an interruption has
+// one log per start, and its duration runs from the first start to the last end.
+const schedFiles = readdirSync(RESULTS).filter((f) => f.endsWith(`_schedule_block${BLOCK}.jsonl`)).sort();
+const span = scheduleSpan(schedFiles.map((f) => readFileSync(path.join(RESULTS, f), 'utf-8').trim().split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))));
+const { start, end } = span;
 const reasons = {};
 for (const r of measured.filter((x) => !x.run.valid)) reasons[r.run.invalid_reason] = (reasons[r.run.invalid_reason] ?? 0) + 1;
 const temps = all.map((r) => r.resources.host.temp_max_c).filter((x) => x != null);
@@ -245,16 +251,24 @@ const throttled = [...new Set(all.flatMap((r) => [r.resources.host.throttled_sta
 const loadgen = measured.map((r) => r.measures.loadgen_cpu_util_avg).filter((x) => x != null);
 const op = {
   campaigns: campaigns.length, runs: all.length, measured: measured.length, valid: valid.length, invalid_reasons: reasons,
-  schedule_start: start, schedule_end: end, hours: start && end ? (Date.parse(end) - Date.parse(start)) / 3600e3 : null,
+  schedule_logs: span.logs, schedule_start: start, schedule_end: end, hours: span.hours,
+  interruptions: span.gaps, hours_without_interruptions: span.hours_without_gaps,
   temp_max_c: Math.max(...temps), throttled, loadgen_util_max: Math.max(...loadgen),
 };
 lines.push('| Größe | Wert |', '|---|---|');
 lines.push(`| Kampagnen | ${op.campaigns} |`, `| Läufe insgesamt, mit Warm-up | ${op.runs} |`, `| gewertete Läufe | ${op.measured} |`, `| davon gültig | ${op.valid} |`);
 lines.push(`| ungültige gewertete Läufe nach Grund | ${Object.keys(reasons).length ? Object.entries(reasons).map(([k, v]) => `${k} ${v}`).join(', ') : 'keine'} |`);
-lines.push(`| Dauer laut Zeitplan | ${start ?? '–'} bis ${end ?? '–'}, ${num(op.hours, 1)} h |`);
+lines.push(`| Dauer laut Zeitplan, vom ersten Start bis zum letzten Ende | ${start ?? '–'} bis ${end ?? '–'}, ${num(op.hours, 1)} h |`);
+lines.push(`| Zeitplandateien | ${span.logs} |`);
+lines.push(`| Unterbrechungen | ${span.gaps.length ? span.gaps.map((g) => `${g.from} bis ${g.to}, ${num(g.hours, 1)} h${g.open?.length ? `, danach offen ${g.open.join(', ')}` : ''}`).join('; ') : 'keine'} |`);
+if (span.gaps.length) lines.push(`| Dauer ohne Unterbrechungen | ${num(op.hours_without_interruptions, 1)} h |`);
 lines.push(`| höchste Temperatur des Pi | ${num(op.temp_max_c, 2)} °C |`, `| Drosselstatus | ${throttled.join(', ')} |`, `| höchstes Mittel der Auslastung des Lastgenerators je gewertetem Lauf | ${pct(op.loadgen_util_max, 2)} |`, '');
-const controls = dirs.filter((d) => /_control-node-minimal-sse$/.test(d) && start && end && d.slice(0, 19) >= start.slice(0, 19).replace(/:/g, '-') && d.slice(0, 19) <= end.slice(0, 19).replace(/:/g, '-'));
-lines.push('Kontrollmessungen im Zeitraum des Zeitplans:', '', '| Kampagne | gültige Läufe | Haltezeit (s) | Clients | Median des Latenz-Mittels (ms) | Abweichung vom ersten Tag |', '|---|---|---|---|---|---|');
+// Control measurements from the first start to the last end. Controls that
+// ran during an interruption (outside every schedule log) are marked.
+const stampOf = (t) => t.slice(0, 19).replace(/:/g, '-');
+const inGap = (d) => span.gaps.some((g) => d.slice(0, 19) > stampOf(g.from) && d.slice(0, 19) < stampOf(g.to));
+const controls = dirs.filter((d) => /_control-node-minimal-sse$/.test(d) && start && end && d.slice(0, 19) >= stampOf(start) && d.slice(0, 19) <= stampOf(end));
+lines.push('Kontrollmessungen vom ersten Start bis zum letzten Ende des Zeitplans:', '', '| Kampagne | Zeitraum | gültige Läufe | Haltezeit (s) | Clients | Median des Latenz-Mittels (ms) | Abweichung vom ersten Tag |', '|---|---|---|---|---|---|---|');
 op.controls = [];
 let first = null;
 for (const d of controls) {
@@ -262,21 +276,28 @@ for (const d of controls) {
   if (!rs.length) continue;
   const med = median(rs.map((r) => r.measures.latency_mean_ms));
   first ??= med;
-  op.controls.push({ dir: d, runs: rs.length, hold: rs[0].load.hold_seconds, vus: rs[0].load.vus, median: med, deviation: med / first - 1 });
-  lines.push(`| ${d} | ${rs.length} | ${rs[0].load.hold_seconds} | ${rs[0].load.vus} | ${num(med)} | ${pct(med / first - 1)} |`);
+  const period = inGap(d) ? 'Unterbrechung' : 'Zeitplan';
+  op.controls.push({ dir: d, period, runs: rs.length, hold: rs[0].load.hold_seconds, vus: rs[0].load.vus, median: med, deviation: med / first - 1 });
+  lines.push(`| ${d} | ${period} | ${rs.length} | ${rs[0].load.hold_seconds} | ${rs[0].load.vus} | ${num(med)} | ${pct(med / first - 1)} |`);
 }
+if (!op.controls.length) lines.push('| – | – | – | – | – | – | – |');
 lines.push('');
 json.operation = op;
 
 // g) Skewness in the pilot
 lines.push('## g) Schiefe im Pilot', '');
-lines.push('Nachgerechnet aus den Pilotkampagnen (`…_pilot-c<Vergleich>-<Laststufe>`) für die Begründung des Tests in DECISIONS.md 5.8. Schiefe als drittes standardisiertes Moment.', '');
-const pilots = dirs.filter((d) => /_pilot-c\d\d-(baseline|medium|stress)$/.test(d) && !/check/.test(d));
+const pilotDirsIn = (base) => (existsSync(base) ? readdirSync(base).filter((d) => PILOT_NAME.test(d) && !/check/.test(d) && statSync(path.join(base, d)).isDirectory()).sort() : []);
+const PILOT_RESULTS = opt('pilot-results', null) != null
+  ? path.resolve(REPO_ROOT, opt('pilot-results'))
+  : (pilotDirsIn(RESULTS).length ? RESULTS : path.join(RESULTS, 'run1'));
+const pilots = pilotDirsIn(PILOT_RESULTS);
+const pilotSource = path.relative(REPO_ROOT, PILOT_RESULTS).split(path.sep).join('/');
+lines.push(`Nachgerechnet aus den Pilotkampagnen (\`…_pilot-c<Vergleich>-<Laststufe>\`) in \`${pilotSource}\` für die Begründung des Tests in DECISIONS.md 5.8. Schiefe als drittes standardisiertes Moment.`, '');
 lines.push('| Kampagne | Variante | Läufe | Schiefe der Lauf-Werte | Paare | Schiefe der Paardifferenzen |', '|---|---|---|---|---|---|');
 const pilotRows = [];
 for (const d of pilots) {
-  const rs = loadRuns(d).filter((r) => !r.run.warmup);
-  const cfg = readJson(path.join(RESULTS, d, 'campaign.json')).configs.map((c) => (typeof c === 'string' ? c : c.name));
+  const rs = loadRuns(d, PILOT_RESULTS).filter((r) => !r.run.warmup);
+  const cfg = readJson(path.join(PILOT_RESULTS, d, 'campaign.json')).configs.map((c) => (typeof c === 'string' ? c : c.name));
   const by = (c) => Object.fromEntries(rs.filter((r) => r.run.config === c).map((r) => [r.run.run_index, r.measures.latency_mean_ms]));
   const A = by(cfg[0]); const B = by(cfg[1]);
   const diffs = Object.keys(A).filter((k) => k in B).map((k) => A[k] - B[k]);
@@ -292,6 +313,7 @@ const runSkews = pilotRows.map((r) => r.skewness);
 const diffSkews = [...new Map(pilotRows.map((r) => [r.campaign, r.diff_skewness])).values()];
 lines.push('', `Zusammengefasst liegt der Betrag der Schiefe über 1 in ${runSkews.filter((s) => Math.abs(s) > 1).length} von ${runSkews.length} Fällen, Spanne ${num(Math.min(...runSkews), 2)} bis ${num(Math.max(...runSkews), 2)}. Betrag der Schiefe der Paardifferenzen höchstens 0,76 in ${diffSkews.filter((s) => Math.abs(s) <= 0.76).length} von ${diffSkews.length} Kampagnen, größter Betrag ${num(Math.max(...diffSkews.map(Math.abs)), 2)}.`, '');
 lines.push('Ein Shapiro-Wilk-Test ist nicht enthalten. Die Werkzeuge haben dafür kein geprüftes Verfahren, und eine ungeprüfte eigene Umsetzung wäre kein belastbarer Beleg.', '');
+json.pilot_source = pilotSource;
 json.pilot_skewness = pilotRows;
 
 // h) Front Nginx

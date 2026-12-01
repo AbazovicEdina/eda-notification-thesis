@@ -398,6 +398,34 @@ export function processContinuity(entries) {
   });
 }
 
+// Measurement operation of a block from all its schedule logs. A block that
+// was resumed after an interruption has one log per start (DECISIONS.md 5.14,
+// power outage on 2026-11-23). logs: one array of schedule events per log.
+// A log without schedule_finished ends at its last event. Returns the first
+// start, the last end, the hours between them, every gap between the end of
+// one log and the start of the next with the campaigns still open at that
+// end, and the hours without the gaps.
+export function scheduleSpan(logs) {
+  const parts = logs.map((events) => {
+    const finished = events.findLast((e) => e.event === 'schedule_finished');
+    return {
+      start: events.find((e) => e.event === 'schedule_started')?.t ?? null,
+      end: finished?.t ?? events.at(-1)?.t ?? null,
+      open: finished?.open ?? null,
+    };
+  }).filter((p) => p.start).sort((x, y) => x.start.localeCompare(y.start));
+  if (!parts.length) return { logs: 0, start: null, end: null, hours: null, gaps: [], hours_without_gaps: null };
+  const hoursBetween = (a, b) => (Date.parse(b) - Date.parse(a)) / 3600e3;
+  const gaps = [];
+  for (let i = 1; i < parts.length; i++) {
+    gaps.push({ from: parts[i - 1].end, to: parts[i].start, hours: hoursBetween(parts[i - 1].end, parts[i].start), open: parts[i - 1].open });
+  }
+  const start = parts[0].start;
+  const end = parts.at(-1).end;
+  const hours = hoursBetween(start, end);
+  return { logs: parts.length, start, end, hours, gaps, hours_without_gaps: hours - gaps.reduce((s, g) => s + g.hours, 0) };
+}
+
 // Replication (block 2 against block 1). Replicated if the direction of the
 // median difference is the same and the 95 % intervals overlap. The effect
 // class is reported but is not a condition (plan.json, decisionRules). A

@@ -52,6 +52,8 @@ node tools/orchestrate/evaluate.js results/<kampagne-1> results/<kampagne-2> ...
 # Skalierung und Sättigung über alle Zellen
 node tools/orchestrate/series.js results/<kampagne-1> results/<kampagne-2> ...
 node tools/orchestrate/descriptive.js --block 1
+# Pilot für die Schiefe aus einem anderen Ordner (ohne Angabe results/ oder, ohne Pilot dort, results/run1)
+node tools/orchestrate/descriptive.js --block 1 --pilot-results results/run1
 
 # Tests
 node --test "tools/orchestrate/test/*.test.js"
