@@ -146,7 +146,7 @@ SSE läuft über PHP-FPM, WebSockets über einen separaten, langlaufenden Prozes
 1. **Konstruktvalidität.** PHP-FPM mit einem Worker pro Verbindung ist die Standard-Betriebsart von PHP hinter einem Webserver. Das PHP-Handbuch beschreibt FPM als FastCGI-Implementierung für den Betrieb hinter Webservern, und die Nginx-Beispielkonfiguration der Laravel-Deployment-Dokumentation leitet Anfragen an PHP-FPM weiter (LITERATUR.md). Eine Erhebung zur Verbreitung in der Praxis liegt nicht vor. Die Arbeit formuliert deshalb „Standard-Betriebsart laut Dokumentation", nicht „dominante Betriebsart". Ein Ergebnis mit Octane/Swoole wäre eine Aussage über asynchrones PHP, nicht über PHP in seiner dokumentierten Standard-Betriebsart (Wortlaut präzisiert am 2026-11-28).
 
 2. **Sichtbarer Architekturunterschied.** Worker pro Verbindung (PHP-FPM) gegenüber Event Loop (Node.js) ist der Kern des Vergleichs. Beide Seiten asynchron zu bauen, würde genau diesen Unterschied einebnen.
-3. **Nähe zum Ausgangsprojekt.** Lokato läuft unter klassischem PHP-FPM.
+3. **Nähe zum Ausgangsprojekt.** Lokato läuft seit Juni 2026 unter klassischem PHP-FPM hinter Nginx (`pm.max_children = 12`). Vorher lief das Backend auf dem eingebauten Webserver von PHP (`php artisan serve`), auch bei der Beobachtung mit etwa fünf Clients am 2026-05-18, die Kapitel 1 als Anlass nennt (präzisiert am 2026-12-09 nach der Historie des Lokato-Repositorys).
 
 Umsetzung:
 

@@ -1598,6 +1598,24 @@ The PHP Group. "FastCGI Process Manager (FPM)" and "Configuration". *PHP Manual*
 }
 ```
 
+### PHP built-in web server
+
+The PHP Group. "Built-in web server". *PHP Manual*.
+
+**Use.** Likely cause of the observation in Lokato that motivates the thesis (Section 1.1). On 2026-05-18, the Lokato backend ran on the Raspberry Pi with `php artisan serve`, which starts this server. Since 2026-06-04, Lokato runs behind Nginx on PHP-FPM (DECISIONS.md 5.5).
+
+**Checked on 2026-12-09 in the online text.** The manual describes the server as designed to aid application development and says that it should not be used on a public network. It runs only one single-threaded process, so applications stall while a request is blocked. As of PHP 7.4.0, it can fork several workers if the environment variable `PHP_CLI_SERVER_WORKERS` is set. The thesis claims no more than these statements.
+
+```bibtex
+@online{php-builtin-server,
+  author  = {{The PHP Group}},
+  title   = {Built-in Web Server},
+  url     = {https://www.php.net/manual/en/features.commandline.webserver.php},
+  urldate = {2026-12-09},
+  langid  = {english}
+}
+```
+
 ### Linux man page fork(2), separate memory spaces of processes
 
 The Linux man-pages project. "fork(2)." *Linux Manual Pages*. https://man7.org/linux/man-pages/man2/fork.2.html
