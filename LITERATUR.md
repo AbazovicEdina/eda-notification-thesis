@@ -1235,6 +1235,8 @@ WHATWG. "9.2 Server-Sent Events." *HTML Living Standard*. https://html.spec.what
 
 **Checked on 2026-11-18 in the online text.** Section 9.2.6 "Interpreting an event stream" says that a line starting with a colon is ignored, so a comment line such as `: connected` produces no event in the browser. Section 9.2.7 "Authoring notes" suggests such comment lines against proxies that drop idle connections. Use, the comment that the SSE prototypes send when the connection is ready, which marks the end of the connection setup (DECISIONS.md 5.14).
 
+**Checked on 2026-12-09 in the online text.** Section 9.2.6 "Interpreting an event stream" says that a field named `retry` whose value consists only of ASCII digits sets the reconnection time of the event stream. Section 9.2.3 "Processing model" says that the user agent waits for this reconnection time before it reconnects and may optionally wait longer, in particular with an exponential backoff after a failed attempt. The backoff is therefore optional for browsers and not prescribed. Use, staggered reconnection after a restart in the discussion (Lokato recommendation in Section 7.4).
+
 ```bibtex
 @online{whatwg-sse,
   author  = {{WHATWG}},
