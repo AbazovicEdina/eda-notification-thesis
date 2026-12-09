@@ -78,6 +78,8 @@ Hugh C. Lauer, Roger M. Needham. "On the Duality of Operating System Structures.
 
 **Checked by the author on 2026-11-30** in the abstract on the ACM Digital Library. Operating system designs fall roughly into a message-oriented and a procedure-oriented category, the two are duals of each other, and neither model is inherently preferable. The full text was not read, so the thesis cites only these statements (Section 2.5).
 
+**Not cited since 2026-12-02.** The section on concurrency models was shortened to the two models, so the positions on their relation no longer appear in the thesis.
+
 ```bibtex
 @article{lauer1979duality,
   author       = {Lauer, Hugh C. and Needham, Roger M.},
@@ -100,6 +102,8 @@ Matt Welsh, David Culler, Eric Brewer. "SEDA: An Architecture for Well-Condition
 
 **Relevance.** Event and queue model as a basis for event-driven servers and for the queue axis of the thesis.
 
+**Not cited since 2026-12-02.** The section on concurrency models was shortened to the two models, so the positions on their relation no longer appear in the thesis.
+
 ```bibtex
 @inproceedings{welsh2001seda,
   author    = {Welsh, Matt and Culler, David and Brewer, Eric},
@@ -119,6 +123,8 @@ Rob von Behren, Jeremy Condit, Eric Brewer. "Why Events Are A Bad Idea (for High
 **Content (per abstract).** Under high concurrency, threads can match events and lead to simpler code. The weaknesses of threads lie in individual implementations, not in the model.
 
 **Relevance.** Counterposition that keeps the discussion from hastily generalizing the result to "events are fundamentally better".
+
+**Not cited since 2026-12-02.** The section on concurrency models was shortened to the two models, so the positions on their relation no longer appear in the thesis.
 
 ```bibtex
 @inproceedings{vonbehren2003events,
@@ -187,6 +193,8 @@ Kai Lei, Yining Ma, Zhi Tan. "Performance Comparison and Evaluation of Web Devel
 
 **Relevance and distinction.** A direct predecessor of the language comparison with short HTTP requests. It measures no server push, uses no PHP-FPM and states no CPU or memory limits per variant. The general statements of the authors about PHP are not adopted. For Fibonacci(10), the text reports a higher peak for PHP than for Node.js and still rates Node.js as better (p. 664).
 
+**Not cited since 2026-12-02.** Section 3.3 was shortened to the nearest prior work, so this comparison with short HTTP requests no longer appears in the thesis.
+
 ```bibtex
 @inproceedings{lei2014performance,
   author    = {Lei, Kai and Ma, Yining and Tan, Zhi},
@@ -206,6 +214,8 @@ Paul Murley, Zane Ma, Joshua Mason, Michael Bailey, Amin Kharraz. "WebSocket Ado
 **Content (per full text, PDF pages).** Crawl of the Tranco top 1 million from 8 to 11 May 2020 with 60 s per website and 88.1% of the websites reached (p. 3). WebSocket was found on 55,805 websites, which is 6.3% (p. 4). SSE was found on 0.05% of the top million and 0.4% of the top thousand (p. 4). Polling was examined in a separate sample of 4,000 websites with one hour per website and found on 14.8% of them, long polling on a single website (pp. 3–4). According to the authors, polling remains more common than WebSocket (p. 1). Recommended security practices are often not followed.
 
 **Relevance and distinction.** Places the relevance of real-time communication on the web. It reports adoption in 2020 and no performance values. The shares for polling and WebSocket come from different samples and are not directly comparable.
+
+**Not cited since 2026-12-02.** Section 3.2 was shortened to the direct comparisons of SSE and WebSocket, so the figures on adoption no longer appear in the thesis.
 
 ```bibtex
 @inproceedings{murley2021websocket,
@@ -361,6 +371,8 @@ Mohammad Robihul Mufid, Yogi Pratama, Arna Fariza, Saniyatul Mawaddah, Yunia Ika
 **Content (per full text).** The authors' PHP framework Xel Async on Swoole against an Express server, `wrk`, 60 s, GET and POST with Hello World JSON, 100 to 1,000 connections, one worker per variant, one Ryzen 3 machine with 8 GB (pp. 110–111). With GET at 1,000 connections, Xel reaches a 90th percentile latency of 44.91 ms and 29,999.52 requests per second, Express 199.83 ms and 4,990.23 (p. 111).
 
 **Relevance and distinction.** Shows that PHP with an event loop need not be slower for HTTP. It compares the authors' own framework with another product, measures neither SSE nor WebSocket, and documents no repetitions or statistics.
+
+**Not cited since 2026-12-02.** Section 3.3 was shortened to the nearest prior work, so this comparison with short HTTP requests no longer appears in the thesis.
 
 ```bibtex
 @article{mufid2024design,
@@ -1105,7 +1117,7 @@ Torsten Hoefler, Roberto Belli. "Scientific Benchmarking of Parallel Computing S
 - **Rule 5 (PDF p. 4).** Report confidence intervals for nondeterministic measurement values. Use, confidence intervals of the median difference (DECISIONS.md 5.8).
 - **Rule 6 (PDF p. 5).** "Do not assume normality of collected data (e.g., based on the number of samples) without diagnostic checking." The passage before the rule (PDF p. 4) names the Shapiro-Wilk test and recommends checking its result with a Q-Q plot. For data that are not normally distributed, the paper names the median, quartiles, nonparametric confidence intervals of the median and the Kruskal-Wallis test. It names neither the Wilcoxon signed-rank test nor paired tests (full-text search on 2026-11-08). It therefore supports not assuming normality, but not the specific choice of the test, which rests on the paired design and on Wilcoxon (1945). Use, reason for not assuming a normal distribution (DECISIONS.md 5.8). The check of the skewness in the pilot is such a diagnostic check. Cited in the thesis as `\cite[Rule~6]{hoefler2015scientific}`.
 - **Rule 7 (PDF p. 6).** Compare nondeterministic data in a statistically sound way. Use, reason for comparing through tests and confidence intervals instead of single measured values (DECISIONS.md 5.8).
-- **Rule 8 (PDF p. 6).** Check whether the mean, the median or other percentiles are meaningful to report. Use, reason for reporting the median, p95 and p99 in addition to the mean per run (DECISIONS.md 5.8, together with Dean & Barroso 2013).
+- **Rule 8 (PDF p. 6).** Check whether the mean, the median or other percentiles are meaningful to report. Use, reason for reporting the median, p95 and p99 in addition to the mean per run (DECISIONS.md 5.8, together with Dean & Barroso 2013). **Rule 8 not cited since 2026-12-04.** Section 5.4 now only says that the median, the percentiles and the maximum are recorded, because Chapter 6 does not report them. Rules 5 and 6 remain cited.
 
 The paper comes from high-performance computing. The transfer to measurements of web servers is a conclusion of this thesis and is worded that way in the text.
 
@@ -1239,6 +1251,8 @@ D. Mills, J. Martin (ed.), J. Burbank, W. Kasch. "Network Time Protocol Version 
 
 **Use.** Reason why send and receive timestamps come from the same device (load generator, DECISIONS.md 5.14). According to the RFC, clients on fast local networks are typically within a few hundred microseconds, with long poll intervals within a few tens of milliseconds. That is on the order of the measured differences, some of which are below one millisecond. Source Section 1, p. 4, checked by the author on 2026-11-07. Until 2026-11-03, this note and DECISIONS.md said that NTP reaches only the millisecond range, which the RFC does not say. The RFC has been updated since (most recently by RFC 9769), but not obsoleted.
 
+**Not cited since 2026-12-02.** Section 5.1 was shortened, so the uncertainty of a synchronization with NTP no longer appears in the thesis. Both timestamps still come from one clock.
+
 ```bibtex
 @techreport{mills2010ntp,
   author      = {Mills, D. and Martin, J. and Burbank, J. and Kasch, W.},
@@ -1279,6 +1293,8 @@ R. Fielding, M. Nottingham, J. Reschke (eds.). "HTTP Semantics." RFC 9110, IETF,
 **Use.** HTTP fundamentals on which SSE builds. Persistent connections and the recommendation to clients to limit the number of concurrent connections to a server (RFC 9112, Section 9.4).
 
 **Checked by the author on 2026-11-30** in RFC 9110. The abstract says that the document defines the aspects of the protocol that are shared by all versions. Section 3.7 calls a gateway also a reverse proxy.
+
+**RFC 9112 not cited since 2026-12-02.** The sections on HTTP versions and web servers were merged and shortened, so the persistent connection of HTTP/1.1 is no longer cited. RFC 9110 remains cited.
 
 ```bibtex
 @techreport{fielding2022semantics,
@@ -1578,6 +1594,24 @@ The PHP Group. "FastCGI Process Manager (FPM)" and "Configuration". *PHP Manual*
   title   = {php: Docker Official Image Documentation},
   url     = {https://github.com/docker-library/docs/blob/master/php/README.md},
   urldate = {2026-10-16},
+  langid  = {english}
+}
+```
+
+### PHP built-in web server
+
+The PHP Group. "Built-in web server". *PHP Manual*.
+
+**Use.** Likely cause of the observation in Lokato that motivates the thesis (Section 1.1). On 2026-05-18, the Lokato backend ran on the Raspberry Pi with `php artisan serve`, which starts this server. Since 2026-06-04, Lokato runs behind Nginx on PHP-FPM (DECISIONS.md 5.5).
+
+**Checked on 2026-12-09 in the online text.** The manual describes the server as designed to aid application development and says that it should not be used on a public network. It runs only one single-threaded process, so applications stall while a request is blocked. As of PHP 7.4.0, it can fork several workers if the environment variable `PHP_CLI_SERVER_WORKERS` is set. The thesis claims no more than these statements.
+
+```bibtex
+@online{php-builtin-server,
+  author  = {{The PHP Group}},
+  title   = {Built-in Web Server},
+  url     = {https://www.php.net/manual/en/features.commandline.webserver.php},
+  urldate = {2026-12-09},
   langid  = {english}
 }
 ```
