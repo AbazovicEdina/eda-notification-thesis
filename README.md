@@ -242,3 +242,15 @@ Die lokalen Funktionsprüfungen sind bewusst kurz und keine Messergebnisse der A
 - [Korrekturen aus der statischen Prüfung](results/run1/2026-10-31_review-fixes-check/README.md) vom 2026-10-31
 
 `results/run1/xk6-sse-feasibility-*.txt` enthält die Machbarkeitsprüfung von xk6-sse (DECISIONS.md, Abschnitt 3).
+
+## Lizenz
+
+Quellcode, Konfiguration und Skripte stehen unter der [MIT-Lizenz](LICENSE). Messdaten, Auswertungen und Abbildungen in `results/` sowie die Dokumentation (alle Markdown-Dateien) stehen unter [CC BY 4.0](LICENSE-DATA). Bei einer Nachnutzung ist die Urheberin zu nennen.
+
+Ausnahmen:
+
+- `prototypes/php-laravel/` baut auf dem Anwendungsgerüst von Laravel (`laravel/laravel`) auf, das ebenfalls unter der MIT-Lizenz steht (Copyright Taylor Otwell).
+- Abhängigkeiten, die npm, Composer oder Docker beim Bauen laden, gehören nicht zum Repository und stehen unter ihren eigenen Lizenzen.
+- Zitate aus fremden Werken und Angaben zu ihnen, vor allem in LITERATUR.md, bleiben bei ihren Urhebern.
+
+Code und Dokumentation sind mit Unterstützung von KI-Werkzeugen entstanden. Art und Umfang der Nutzung beschreibt [docs/KI-NUTZUNG.md](docs/KI-NUTZUNG.md).
