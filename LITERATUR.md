@@ -14,7 +14,7 @@ The author checks these points in the original before they appear in the text. E
 
 - [ ] **Georges et al. (2007).** Word the transfer of the warm-up passages to PHP and Node.js as a conclusion of this thesis. The fixed number of five warm-up runs is a decision of this thesis.
 - [ ] **Dean & Barroso (2013).** The transfer to server push on a single Raspberry Pi is a conclusion of this thesis.
-- [ ] **Felter et al. (2015).** That the overhead affects both languages alike is a conclusion of this thesis. Cite only the two statements of the abstract.
+- [x] **Felter et al. (2015).** No longer cited since 2026-12-16 (see the entry).
 - [ ] **Hodges & Lehmann (1963) and NIST.** Neither source supports the term "pseudo-median" or the statement that median and pseudo-median can differ in sign. Write only that without symmetry a significant result is no direct statement about the median. Cite NIST as the source of its summary, not Conover. The order within a pair alternates in the second run and is not randomised, so p. 607 of Hodges & Lehmann does not apply directly. The possible serial dependence of the paired runs remains a limitation of this thesis.
 
 **Checked on 2026-11-30:**
@@ -1190,6 +1190,8 @@ Wes Felter, Alexandre Ferreira, Ram Rajamony, Juan Rubio. "An Updated Performanc
 
 **Note for writing.** That the overhead of Docker affects PHP and Node.js alike is not in the source. It is a conclusion of this thesis (same setup and same front proxy for all variants) and must be worded that way in the text. The ISPASS paper has only two pages.
 
+**Not cited since 2026-12-16.** The paragraph on external validity in Section 7.6 was shortened, so the comparison of containers and virtual machines no longer appears in the thesis.
+
 ```bibtex
 @inproceedings{felter2015updated,
   author    = {Felter, Wes and Ferreira, Alexandre and Rajamony, Ram and
@@ -1276,6 +1278,8 @@ S. Loreto, P. Saint-Andre, S. Salsano, G. Wilkins. "Known Issues and Best Practi
 
 **Checked by the author on 2026-11-30** in the RFC. Section 2.1 defines both short polling and long polling. Section 3.2 states that intermediaries are not required to forward a partial response at once and may buffer it, and that the stream has to be divided into messages at the application level because proxies may re-chunk it. Cited with these sections in Section 2.1 of the thesis.
 
+**Located on 2026-12-16, check by the author still open.** Section 2.2 ("Graceful Degradation") states that several queued messages may be delivered in a batch within a single long poll response. This supports the wording since 2026-12-16 that a long-polling response carries one or more events (Section 2.1, Table 2.1).
+
 ```bibtex
 @techreport{loreto2011longpolling,
   author      = {Loreto, S. and Saint-Andre, P. and Salsano, S. and Wilkins, G.},
@@ -1326,6 +1330,8 @@ M. Thomson, C. Benfield (eds.). "HTTP/2." RFC 9113, IETF, June 2022. DOI 10.1748
 
 **Use.** Multiplexing several streams over one connection as the difference from HTTP/1.1 (DECISIONS.md 5.2, 5.12, fundamentals chapter).
 
+**Located on 2026-12-16, check by the author still open.** Section 6.5.2 (`SETTINGS_MAX_CONCURRENT_STREAMS`) states that there is initially no limit and recommends a value of at least 100. Each endpoint sets the limit for the streams its peer may open, so a negotiated default of 100 is not in the RFC. Cited as `\cite[Section~6.5.2]{thomson2022http2}` in Section 2.2 of the thesis since 2026-12-16.
+
 ```bibtex
 @techreport{thomson2022http2,
   author      = {Thomson, M. and Benfield, C.},
@@ -1342,7 +1348,7 @@ M. Thomson, C. Benfield (eds.). "HTTP/2." RFC 9113, IETF, June 2022. DOI 10.1748
 
 Mozilla. "EventSource." *MDN Web Docs*. https://developer.mozilla.org/en-US/docs/Web/API/EventSource
 
-**Use.** Evidence for the limit of six concurrent SSE connections per browser and domain without HTTP/2 (fundamentals chapter, DECISIONS.md 5.2). The limit is a property of browsers, not of the SSE specification. Under HTTP/2, according to MDN, server and client negotiate the number of concurrent streams (default 100).
+**Use.** Evidence for the limit of six concurrent SSE connections per browser and domain without HTTP/2 (fundamentals chapter, DECISIONS.md 5.2). The limit is a property of browsers, not of the SSE specification. Under HTTP/2, according to MDN, server and client negotiate the number of concurrent streams (default 100). Since 2026-12-16 the thesis no longer uses this statement, because RFC 9113 Section 6.5.2 defines no default and only recommends at least 100. The stream limit is cited from the RFC.
 
 **Checked by the author on 2026-11-30** in the online text. The limit of six connections applies per browser and domain across all tabs, and the issue is marked "Won't fix" in Chrome and Firefox. MDN itself names Stack Overflow as the origin of this statement.
 
@@ -1455,6 +1461,8 @@ Redis Ltd. "Redis Persistence." *Redis Documentation*. https://redis.io/docs/lat
 A. Banks, E. Briggs, K. Borgendale, R. Gupta (eds.). "MQTT Version 5.0." OASIS Standard, March 7, 2019. https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
 
 **Use.** MQTT as the device input of Lokato in the fundamentals and design chapters. Quality of service levels (QoS 0 to 2) compared with the delivery semantics of Redis Pub/Sub. MQTT as an alternative distribution path in the discussion (DECISIONS.md 5.4).
+
+**Long form checked on 2026-12-10 in the online text.** The specification uses MQTT only as a name and never expands it. The only long form in the document is the name of the technical committee on the title page, "OASIS Message Queuing Telemetry Transport (MQTT) TC". The abstract calls MQTT a client server publish/subscribe messaging transport protocol. The thesis therefore introduces MQTT as a messaging protocol without a long form. A long form with "Message Queuing" would also clash with the statement in Section 4.2 that MQTT provides no job queue.
 
 ```bibtex
 @online{oasis2019mqtt,
@@ -1604,7 +1612,9 @@ The PHP Group. "FastCGI Process Manager (FPM)" and "Configuration". *PHP Manual*
 
 The PHP Group. "Built-in web server". *PHP Manual*.
 
-**Use.** Likely cause of the observation in Lokato that motivates the thesis (Section 1.1). On 2026-05-18, the Lokato backend ran on the Raspberry Pi with `php artisan serve`, which starts this server. Since 2026-06-04, Lokato runs behind Nginx on PHP-FPM (DECISIONS.md 5.5).
+**Use.** Until 2026-06-04, the Lokato backend ran on the Raspberry Pi with `php artisan serve`, which starts this server. Since then, Lokato runs behind Nginx on PHP-FPM (DECISIONS.md 5.5).
+
+**Not cited since 2026-12-17.** Section 1.1 now starts from the current setup of Lokato with PHP-FPM and no longer refers to the built-in server.
 
 **Checked on 2026-12-09 in the online text.** The manual describes the server as designed to aid application development and says that it should not be used on a public network. It runs only one single-threaded process, so applications stall while a request is blocked. As of PHP 7.4.0, it can fork several workers if the environment variable `PHP_CLI_SERVER_WORKERS` is set. The thesis claims no more than these statements.
 
@@ -1926,7 +1936,9 @@ Derick Rethans. *Xdebug Documentation, Installation*. https://xdebug.org/docs/in
 
 United Nations General Assembly. "Transforming our World: The 2030 Agenda for Sustainable Development." Resolution A/RES/70/1, adopted in September 2015. https://sdgs.un.org/2030agenda
 
-**Use.** Connection of the thesis to the Sustainable Development Goals (SDG 9, 11 and 12) in the introduction and discussion, as required in the course WIA4SE (part 5).
+**Use.** Connection of the thesis to the Sustainable Development Goals (SDG 9 and 12) in the introduction and discussion, as required in the course WIA4SE (part 5). SDG 11 was dropped on 2026-12-10, because its link ran only through Lokato, which the thesis does not measure.
+
+**Goals and targets checked on 2026-12-10** on the goal pages of sdgs.un.org, which reproduce the targets of the resolution. The title of Goal 9 is "Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation". Target 9.1 asks for quality, reliable, sustainable and resilient infrastructure, and target 9.4 for upgrading infrastructure to make it sustainable, with increased resource-use efficiency. The title of Goal 12 is "Ensure sustainable consumption and production patterns", and target 12.2 asks for the sustainable management and efficient use of natural resources. The short forms "SDG 9 on sustainable infrastructure" and "SDG 12 on sustainable consumption and production" in Sections 1.5 and 7.7 are therefore covered. The precise link of the thesis is targets 9.4 and 12.2, resource efficiency through CPU time and memory per client.
 
 ```bibtex
 @online{un2015agenda,
@@ -2082,7 +2094,7 @@ Low visibility or little relevance. They do show that related measurements exist
 | 5.9 | No stopping after interim analysis | Armitage et al. (1969) |
 | 5.14 | Timestamps from the same device | RFC 5905 |
 | 5.17 | Latency limit in the saturation criterion | Nielsen (1993) |
-| External validity | Overhead of Docker (that it affects both languages alike is a conclusion of this thesis) | Felter et al. (2015) |
+| External validity | Overhead of Docker (not cited since 2026-12-16) | Felter et al. (2015) |
 | Construct validity | Definition of WebSocket and SSE | RFC 6455, WHATWG HTML Living Standard |
 | 5.13 | Debugger and profiler built in or additional installation | Node.js documentation, Xdebug documentation |
 | Fundamentals | Polling, long polling, streaming | RFC 6202 |
